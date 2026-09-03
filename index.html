@@ -1,302 +1,1648 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Invertir</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html, body {
-      height: 100%;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
-      background: #F0EEE6;
-      color: #3D3929;
-      min-height: 100vh;
-      min-height: 100dvh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      overflow: hidden;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 400px;
-      height: 100vh;
-      height: 100dvh;
-      max-height: 850px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 18px;
-    }
-
-    .header {
-      text-align: center;
-      flex-shrink: 0;
-    }
-
-    .header h1 {
-      font-size: 26px;
-      font-weight: 800;
-      margin-bottom: 4px;
-      background: linear-gradient(135deg, #D97757 0%, #F26389 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .header p {
-      font-size: 12.5px;
-      color: #87867F;
-    }
-
-    .lesson-card {
-      background: #FFFFFF;
-      border: 1px solid #E0DCD1;
-      border-radius: 20px;
-      padding: 22px 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      text-align: center;
-      box-shadow: 0 2px 8px rgba(61, 57, 41, 0.04);
-      flex-grow: 1;
-      min-height: 0;
-      width: 100%;
-      overflow: hidden;
-    }
-
-    .lesson-icon {
-      font-size: clamp(30px, 8vw, 40px);
-      line-height: 1;
-      flex-shrink: 0;
-    }
-
-    .lesson-title {
-      font-size: clamp(15px, 4vw, 17px);
-      font-weight: 700;
-      color: #D97757;
-      flex-shrink: 0;
-    }
-
-    .lesson-text {
-      font-size: clamp(12.5px, 3.4vw, 14px);
-      line-height: 1.48;
-      color: #3D3929;
-    }
-
-    .lesson-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      justify-content: center;
-      margin-top: 2px;
-    }
-
-    .lesson-link {
-      font-size: 11px;
-      font-weight: 700;
-      color: #D97757;
-      text-decoration: none;
-      border: 1px solid #E8C4B0;
-      background: #FAF3EE;
-      padding: 5px 11px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .lesson-link:active {
-      background: #E8C4B0;
-    }
-
-    .button {
-      background: #D97757;
-      color: #FFFFFF;
-      border: none;
-      border-radius: 16px;
-      padding: 15px 32px;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 120ms ease;
-      width: 100%;
-      max-width: 280px;
-      box-shadow: 0 4px 12px rgba(217, 119, 87, 0.2);
-      flex-shrink: 0;
-    }
-
-    .button:active {
-      transform: scale(0.98);
-      box-shadow: 0 2px 6px rgba(217, 119, 87, 0.2);
-    }
-
-    .lesson-counter {
-      font-size: 11px;
-      color: #87867F;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      flex-shrink: 0;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Curso de 50 lecciones para aprender a invertir desde cero en Espana. Material educativo, no asesoramiento financiero.">
+<style>html{color-scheme:light dark}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
-  <div class="container">
-    <div class="header">
-      <h1>Invertir</h1>
-      <p>Aprende a invertir desde cero, paso a paso</p>
-    </div>
+<title>Invertir sin humo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Karla:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+/* ══════════ Tokens — Falkor Design System (forest por defecto) ══════════ */
+:root{
+  --bg:#E5FCC2; --surface:#FFFFFF; --surfaceAlt:#F2FBE3;
+  --text:#594F4F; --textSoft:#547980; --accent:#45ADA8;
+  --accentSoft:#9DE0AD; --danger:#C0564F; --border:#9DE0AD;
+  --ok:#2F7D5B;
+  --role1:#00837F; --role2:#8D649C; --role3:#A0673A;
+  --maxw:66ch;
+  --r:14px;
+  --tabh:62px;
+  --sans:"Karla","Segoe UI",system-ui,sans-serif;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#3E3737; --surface:#594F4F; --surfaceAlt:#4A4242;
+    --text:#E5FCC2; --textSoft:#9DE0AD; --accent:#45ADA8;
+    --accentSoft:#547980; --danger:#E08A84; --border:#547980;
+    --ok:#8FD9A8;
+    --role1:#6FD4CE; --role2:#E3B7F3; --role3:#F9BA8C;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#3E3737; --surface:#594F4F; --surfaceAlt:#4A4242;
+  --text:#E5FCC2; --textSoft:#9DE0AD; --accent:#45ADA8;
+  --accentSoft:#547980; --danger:#E08A84; --border:#547980;
+  --ok:#8FD9A8;
+  --role1:#6FD4CE; --role2:#E3B7F3; --role3:#F9BA8C;
+}
 
-    <div class="lesson-card">
-      <div class="lesson-icon" id="icon">👋</div>
-      <div class="lesson-title" id="title">¡Hola!</div>
-      <div class="lesson-text" id="text">Toca el botón para empezar tu primera lección sobre cómo funciona el dinero y la inversión, explicada paso a paso.</div>
-      <div class="lesson-links" id="links"></div>
-      <div class="lesson-counter" id="counter"></div>
-    </div>
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:var(--sans); font-size:17px; line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent)}
+button{font:inherit; color:inherit; cursor:pointer}
+:focus-visible{outline:2.5px solid var(--accent); outline-offset:3px; border-radius:4px}
+@media (prefers-reduced-motion: reduce){ *{animation:none!important; transition:none!important} }
+.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
 
-    <button class="button" id="btn">Ver lección</button>
+/* ══════════ Cabecera ══════════ */
+.top{
+  position:sticky; top:0; z-index:40; background:var(--surface);
+  border-bottom:1px solid var(--border);
+}
+.topin{
+  max-width:calc(var(--maxw) + 16ch); margin:0 auto;
+  padding:11px clamp(16px,4vw,40px) 9px;
+  display:flex; align-items:center; gap:14px;
+}
+.topin h1{
+  margin:0; font-family:var(--serif); font-weight:600; font-size:20px;
+  letter-spacing:-.015em; line-height:1.1; white-space:nowrap;
+}
+.pmini{flex:1; min-width:0; display:flex; align-items:center; gap:9px; justify-content:flex-end}
+.pbar{flex:1; max-width:170px; height:6px; border-radius:3px; background:var(--surfaceAlt); overflow:hidden}
+.pbar i{display:block; height:100%; background:var(--accent); border-radius:3px; transition:width .35s ease}
+.pnum{font-family:var(--mono); font-size:12px; color:var(--textSoft); font-variant-numeric:tabular-nums; white-space:nowrap}
+
+/* ══════════ Pestañas ══════════ */
+.tabs{
+  max-width:calc(var(--maxw) + 16ch); margin:0 auto;
+  padding:0 clamp(10px,4vw,36px); display:flex; gap:2px;
+}
+.tabs button{
+  background:none; border:0; padding:9px 14px 11px; border-radius:10px 10px 0 0;
+  display:flex; align-items:center; gap:8px; font-size:14.5px; font-weight:700;
+  color:var(--textSoft); border-bottom:3px solid transparent; margin-bottom:-1px;
+}
+.tabs button:hover{color:var(--text); background:var(--surfaceAlt)}
+.tabs button[aria-selected="true"]{color:var(--text); border-bottom-color:var(--accent)}
+.tabs svg{width:17px; height:17px; flex:none}
+
+/* ══════════ Contenido ══════════ */
+.pane{
+  padding:clamp(20px,4vw,44px) clamp(18px,4vw,40px) 90px;
+  max-width:calc(var(--maxw) + 16ch); width:100%; margin:0 auto;
+}
+.eyebrow{font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--textSoft); margin:0 0 14px}
+.h1{
+  font-family:var(--serif); font-weight:600; font-size:clamp(30px,5.6vw,48px); line-height:1.04;
+  letter-spacing:-.025em; margin:0 0 16px; text-wrap:balance; max-width:20ch;
+}
+.lead{font-size:18px; max-width:var(--maxw); margin:0 0 26px}
+
+/* ══════════ Botones ══════════ */
+.btn{
+  border:1px solid var(--border); background:var(--surface); color:var(--text);
+  padding:9px 15px; border-radius:999px; font-size:14px; font-weight:700;
+  display:inline-flex; align-items:center; gap:8px; transition:transform .12s ease;
+}
+.btn:hover{border-color:var(--accent)}
+.btn:active{transform:translateY(1px)}
+.btn.pri{background:var(--accent); border-color:var(--accent); color:var(--surface)}
+.btn.ghost{border-color:transparent; background:var(--surfaceAlt)}
+.btn.sm{padding:6px 12px; font-size:12.5px}
+.btn.warn{border-color:var(--danger); color:var(--danger)}
+.btn[disabled]{opacity:.4; cursor:not-allowed}
+.ctarow{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:32px}
+
+/* ══════════ Inicio ══════════ */
+.pillars{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin:0 0 36px}
+.pillar{background:var(--surface); border:1px solid var(--border); border-radius:var(--r); padding:15px 16px}
+.pillar .k{font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--textSoft)}
+.pillar .v{font-family:var(--serif); font-size:27px; font-weight:600; line-height:1.15; margin-top:3px; font-variant-numeric:tabular-nums}
+.pillar p{margin:5px 0 0; font-size:13.5px; color:var(--textSoft); line-height:1.45}
+.disclaimer{
+  border:1px dashed var(--border); border-radius:var(--r); padding:15px 17px;
+  font-size:14px; color:var(--textSoft); background:var(--surfaceAlt); max-width:calc(var(--maxw) + 6ch);
+}
+.disclaimer strong{color:var(--text)}
+
+/* ══════════ Índice ══════════ */
+.blocks{display:flex; flex-direction:column; gap:10px; margin-bottom:30px}
+.block{background:var(--surface); border:1px solid var(--border); border-radius:var(--r); overflow:hidden}
+.bhead{
+  width:100%; display:flex; gap:14px; align-items:center; text-align:left;
+  background:none; border:0; padding:15px 17px;
+}
+.bhead:hover{background:var(--surfaceAlt)}
+.bhead .idx{font-family:var(--mono); font-size:12px; color:var(--textSoft); min-width:2ch}
+.bhead .body{flex:1; min-width:0}
+.bhead .body strong{display:block; font-size:16.5px; line-height:1.25}
+.bhead .body span{display:block; font-size:13.5px; color:var(--textSoft); line-height:1.4}
+.bhead .bar{display:block; height:5px; border-radius:3px; background:var(--surfaceAlt); overflow:hidden; margin-top:8px}
+.bhead .bar i{display:block; height:100%; background:var(--accent); border-radius:3px; transition:width .35s ease}
+.bhead .cnt{font-family:var(--mono); font-size:12px; color:var(--textSoft); font-variant-numeric:tabular-nums; white-space:nowrap}
+.bhead .caret{transition:transform .2s ease; color:var(--textSoft); flex:none}
+.bhead[aria-expanded="true"] .caret{transform:rotate(90deg)}
+.llist{list-style:none; margin:0; padding:0 0 6px; border-top:1px solid var(--border)}
+.llist.hide{display:none}
+.llink{
+  width:100%; text-align:left; background:none; border:0; padding:11px 17px 11px 15px;
+  display:flex; gap:12px; align-items:center; font-size:15.5px; line-height:1.35;
+}
+.llink:hover{background:var(--surfaceAlt)}
+.llink .dot{width:9px; height:9px; border-radius:50%; background:var(--border); flex:none}
+.llink.done .dot{background:var(--ok)}
+.llink .num{font-family:var(--mono); font-size:12px; color:var(--textSoft); min-width:2.1em; font-variant-numeric:tabular-nums}
+.llink[aria-current="true"]{background:var(--accentSoft); font-weight:700}
+
+/* ══════════ Lección ══════════ */
+.backrow{margin-bottom:18px}
+.lhead{margin-bottom:26px}
+.crumb{display:flex; align-items:center; gap:9px; flex-wrap:wrap; margin-bottom:12px}
+.chip{
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.11em; text-transform:uppercase;
+  background:var(--surfaceAlt); color:var(--role1); border:1px solid var(--role1); padding:3px 9px; border-radius:999px;
+}
+.lnum{font-family:var(--mono); font-size:10.5px; letter-spacing:.11em; color:var(--textSoft); text-transform:uppercase}
+.lhead h2{
+  font-family:var(--serif); font-weight:600; font-size:clamp(27px,4.6vw,42px); line-height:1.06;
+  letter-spacing:-.022em; margin:0; text-wrap:balance; max-width:20ch;
+}
+.slabel{
+  display:flex; align-items:center; gap:8px; margin:0 0 12px;
+  font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; font-weight:700;
+}
+.slabel svg{width:16px; height:16px; flex:none}
+.slabel.r1{color:var(--role1)} .slabel.r2{color:var(--role2)} .slabel.r3{color:var(--role3)}
+.prose{max-width:var(--maxw)}
+.prose p{margin:0 0 17px}
+.regla{
+  max-width:var(--maxw); margin:26px 0 32px; padding:16px 20px;
+  border-left:4px solid var(--role1); background:var(--surfaceAlt); border-radius:0 var(--r) var(--r) 0;
+}
+.regla .k{font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--role1); display:block; margin-bottom:5px}
+.regla p{margin:0; font-family:var(--serif); font-size:20px; line-height:1.34; font-weight:600; text-wrap:balance}
+.links{max-width:var(--maxw); margin:0 0 28px; display:flex; flex-direction:column; gap:6px}
+.links a{
+  display:inline-flex; align-items:center; gap:8px; font-size:14px; text-decoration:none;
+  border:1px solid var(--border); border-radius:999px; padding:6px 13px; width:fit-content; max-width:100%;
+}
+.links a:hover{border-color:var(--accent)}
+.links a span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+
+.card{
+  max-width:var(--maxw); background:var(--surface); border:1px solid var(--border);
+  border-radius:var(--r); padding:19px 21px; margin-bottom:18px;
+}
+.card > h3{
+  margin:0 0 4px; font-family:var(--mono); font-size:11px; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--textSoft); font-weight:700;
+  display:flex; align-items:center; gap:8px;
+}
+.card > h3 svg{width:16px; height:16px; flex:none}
+.card.r2{border-top:3px solid var(--role2)} .card.r2 > h3{color:var(--role2)}
+.card.r3{border-top:3px solid var(--role3)} .card.r3 > h3{color:var(--role3)}
+.card.r1{border-top:3px solid var(--role1)} .card.r1 > h3{color:var(--role1)}
+.qtext{margin:0 0 14px; font-size:17.5px; font-weight:700; line-height:1.35; text-wrap:balance}
+.opts{display:flex; flex-direction:column; gap:8px}
+.opt{
+  display:flex; gap:11px; align-items:flex-start; text-align:left; width:100%;
+  border:1px solid var(--border); background:var(--surfaceAlt); border-radius:11px;
+  padding:11px 13px; font-size:15.5px; line-height:1.4; transition:border-color .14s ease;
+}
+.opt:hover:not([disabled]){border-color:var(--accent)}
+.opt .mk{
+  font-family:var(--mono); font-size:11.5px; font-weight:700; border:1px solid var(--border);
+  border-radius:6px; width:22px; height:22px; display:grid; place-items:center; flex:none; margin-top:1px;
+}
+.opt.good{border-color:var(--ok); box-shadow:inset 3px 0 0 var(--ok)}
+.opt.good .mk{border-color:var(--ok); color:var(--ok)}
+.opt.bad{border-color:var(--danger); box-shadow:inset 3px 0 0 var(--danger)}
+.opt.bad .mk{border-color:var(--danger); color:var(--danger)}
+.opt[disabled]{cursor:default; opacity:1}
+.opt.dim{opacity:.5}
+.feedback{margin:14px 0 0; padding:13px 15px; border-radius:11px; background:var(--surfaceAlt);
+  border-left:3px solid var(--role2); font-size:15px; line-height:1.5}
+.feedback.hide{display:none}
+.feedback b{display:block; font-family:var(--mono); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; margin-bottom:4px}
+.reto{display:flex; gap:13px; align-items:flex-start}
+.reto p{margin:0; font-size:16px; line-height:1.5}
+.checkbtn{
+  flex:none; width:26px; height:26px; border-radius:8px; border:2px solid var(--role3);
+  background:var(--surfaceAlt); display:grid; place-items:center; padding:0; margin-top:1px;
+}
+.checkbtn svg{width:15px; height:15px; opacity:0; transition:opacity .15s ease}
+.checkbtn[aria-pressed="true"]{background:var(--ok); border-color:var(--ok)}
+.checkbtn[aria-pressed="true"] svg{opacity:1}
+.donebar{
+  max-width:var(--maxw); display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+  margin-top:24px; padding-top:20px; border-top:1px solid var(--border);
+}
+.donebar .spacer{flex:1}
+.navstate{font-family:var(--mono); font-size:11.5px; color:var(--textSoft)}
+
+/* ══════════ Calculadoras ══════════ */
+.tool{background:var(--surface); border:1px solid var(--border); border-radius:var(--r); padding:19px 21px; margin-bottom:16px; max-width:calc(var(--maxw) + 6ch)}
+.tool.r1{border-top:3px solid var(--role1)} .tool.r2{border-top:3px solid var(--role2)} .tool.r3{border-top:3px solid var(--role3)}
+.tool.r1 h3{color:var(--role1)} .tool.r2 h3{color:var(--role2)} .tool.r3 h3{color:var(--role3)}
+.tool h3{margin:0 0 3px; font-family:var(--serif); font-size:22px; font-weight:600; line-height:1.2}
+.tool .hint{margin:0 0 15px; font-size:14px; color:var(--textSoft)}
+.fields{display:grid; grid-template-columns:repeat(auto-fit,minmax(132px,1fr)); gap:12px; margin-bottom:16px}
+.field label{display:block; font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--textSoft); margin-bottom:5px}
+.field input{
+  width:100%; padding:9px 11px; border-radius:10px; border:1px solid var(--border);
+  background:var(--surfaceAlt); color:var(--text); font-family:var(--mono); font-size:15px;
+  font-variant-numeric:tabular-nums;
+}
+.field input:focus{border-color:var(--accent); outline:none}
+.out{display:grid; grid-template-columns:repeat(auto-fit,minmax(128px,1fr)); gap:12px}
+.outbox{background:var(--surfaceAlt); border-radius:11px; padding:12px 14px}
+.outbox .k{font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--textSoft)}
+.outbox .v{font-family:var(--serif); font-size:26px; font-weight:600; line-height:1.15; margin-top:2px; font-variant-numeric:tabular-nums}
+.outbox.hi .v{color:var(--accent)}
+.tool canvas{width:100%; height:150px; display:block; margin-top:15px; border-radius:10px}
+
+/* ══════════ Ajustes ══════════ */
+.setlabel{font-family:var(--mono); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--textSoft); margin:0 0 9px}
+.modes{display:flex; gap:8px; margin-bottom:8px; flex-wrap:wrap}
+.modes button{border:1px solid var(--border); background:var(--surfaceAlt); border-radius:10px; padding:10px 18px; font-size:14px; font-weight:700}
+.modes button[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:var(--surface)}
+.pals{display:grid; grid-template-columns:repeat(auto-fill,minmax(118px,1fr)); gap:9px}
+.pal{border:1px solid var(--border); background:var(--surfaceAlt); border-radius:11px; padding:10px 11px; text-align:left; font-size:13px; font-weight:700}
+.pal[aria-pressed="true"]{border-color:var(--accent); border-width:2px; padding:9px 10px}
+.sw{display:flex; gap:3px; margin-bottom:6px}
+.sw i{width:15px; height:15px; border-radius:4px; display:block; border:1px solid rgba(128,128,128,.28)}
+.rowend{display:flex; gap:12px; align-items:center; flex-wrap:wrap}
+.rowend p{margin:0; flex:1; min-width:160px; font-size:14px; color:var(--textSoft)}
+
+/* ══════════ Cierre ══════════ */
+.closing ol{max-width:var(--maxw); padding-left:0; list-style:none; counter-reset:c; margin:0 0 28px}
+.closing ol li{counter-increment:c; display:flex; gap:14px; padding:13px 0; border-bottom:1px solid var(--border); font-size:17px; line-height:1.45}
+.closing ol li::before{
+  content:counter(c); font-family:var(--mono); font-size:12px; color:var(--accent);
+  border:1px solid var(--accent); border-radius:50%; width:26px; height:26px;
+  display:grid; place-items:center; flex:none; margin-top:2px; font-weight:700;
+}
+.avoid li{margin-bottom:9px; font-size:15.5px; line-height:1.5}
+
+/* ══════════ Móvil: pestañas abajo ══════════ */
+@media (max-width:760px){
+  body{font-size:16.5px}
+  .tabs{
+    position:fixed; left:0; right:0; bottom:0; z-index:50; max-width:none;
+    background:var(--surface); border-top:1px solid var(--border);
+    padding:0 0 env(safe-area-inset-bottom); gap:0;
+  }
+  .tabs button{
+    flex:1; flex-direction:column; gap:3px; padding:8px 2px 9px; border-radius:0;
+    font-size:11px; letter-spacing:-.01em; border-bottom:0; border-top:3px solid transparent; margin:0;
+  }
+  .tabs button[aria-selected="true"]{border-top-color:var(--accent); background:var(--surfaceAlt)}
+  .tabs svg{width:20px; height:20px}
+  .pane{padding-bottom:calc(var(--tabh) + 34px)}
+  .topin{padding:10px 18px 11px}
+  .topin h1{font-size:18px}
+}
+</style>
+
+<div class="top">
+  <div class="topin">
+    <h1>Invertir sin humo</h1>
+    <div class="pmini">
+      <div class="pbar"><i id="pfill" style="width:0%"></i></div>
+      <span class="pnum" id="pnum">0/50</span>
+    </div>
   </div>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Secciones">
+    <button role="tab" data-tab="home" aria-selected="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg>
+      Inicio
+    </button>
+    <button role="tab" data-tab="index" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      Índice
+    </button>
+    <button role="tab" data-tab="tools" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 7.5h8M8 12h.01M12 12h.01M16 12h.01M8 16.5h.01M12 16.5h.01M16 16.5h.01"/></svg>
+      Calculadoras
+    </button>
+    <button role="tab" data-tab="settings" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg>
+      Ajustes
+    </button>
+  </nav>
+</div>
 
-  <script>
-    const lessons = [
-      // NIVEL 1 — Lo más básico de lo básico
-      { icon: '💵', title: '¿Qué es el dinero, en realidad?', text: 'El dinero es solo una herramienta: representa el valor de tu tiempo y tu trabajo. Si lo guardas quieto durante años, pierde poder de compra poco a poco por la inflación (la subida general de los precios con el tiempo). Invertir es hacer que ese dinero trabaje por ti y crezca, en lugar de quedarse parado sin hacer nada.', link: { label: '¿Qué es la inflación? ↗', url: 'https://es.wikipedia.org/wiki/Inflación' } },
-      { icon: '🐷', title: 'Ahorrar no es lo mismo que invertir', text: 'Ahorrar es guardar dinero seguro, por ejemplo en una hucha o una cuenta bancaria, para tenerlo disponible pronto. Invertir es poner ese dinero en algo (como acciones o fondos) esperando que crezca con los años, aunque exista el riesgo de que también pueda bajar de valor. Necesitas ambas cosas, pero para momentos distintos.' },
-      { icon: '🕰️', title: 'Empezar antes es tu mayor ventaja', text: 'Cuanto antes empieces a invertir, más años tendrá tu dinero para crecer antes de que lo necesites de verdad. Esperar "a tener más dinero" o "al momento perfecto" suele salir caro: unos pocos años de diferencia al empezar pueden suponer una diferencia enorme en el resultado final. El mejor momento para empezar casi siempre es cuanto antes puedas.' },
-      { icon: '❄️', title: 'Interés compuesto: la bola de nieve', text: 'Cuando inviertes, ganas dinero extra (intereses) sobre lo que pusiste. Pero al año siguiente, también ganas sobre esos intereses anteriores, no solo sobre lo original. Es como una bola de nieve rodando cuesta abajo: empieza pequeña, pero cada vuelta la hace más grande. Cuanto antes empieces, más vueltas dará tu bola de nieve.', link: { label: 'Más info ↗', url: 'https://es.wikipedia.org/wiki/Interés_compuesto' } },
-      { icon: '🛟', title: 'Ten un colchón antes de arriesgar', text: 'Antes de invertir en serio, es buena idea tener algo de dinero guardado aparte para imprevistos: si se rompe tu móvil, necesitas algo con urgencia o surge un gasto inesperado. Así no tendrás que vender tus inversiones justo cuando su precio esté bajo, solo porque de repente necesitas el dinero.' },
-      { icon: '🧾', title: 'Controla en qué se va tu dinero', text: 'Antes de invertir, dedica un rato a anotar cuánto dinero recibes al mes (paga, trabajos, regalos) y en qué se te va. Parece aburrido, pero te da algo muy valioso: saber exactamente cuánto puedes destinar a invertir sin que te falte dinero para lo que necesitas cada día.' },
-      { icon: '🎯', title: '¿Para qué quieres invertir?', text: 'Tener un objetivo claro cambia por completo cómo debes invertir. No es lo mismo ahorrar para un viaje el próximo verano que invertir pensando en comprarte un coche dentro de cinco años, o en tener dinero para cuando seas mayor. Cuanto más lejano sea tu objetivo, más riesgo te puedes permitir asumir.' },
-      { icon: '⚠️', title: '¿Qué significa realmente "riesgo"?', text: 'En inversión, riesgo significa que el valor de tu dinero puede subir o bajar, y no puedes saber con certeza qué va a pasar. No es algo que debas temer, sino algo que debes entender bien: cuanto mejor comprendas el riesgo de algo, mejores decisiones podrás tomar sobre si te conviene o no.' },
-      { icon: '💳', title: 'Cuidado con las deudas caras', text: 'Pedir dinero prestado con una tarjeta de crédito o un préstamo rápido puede parecer una solución fácil, pero suele tener intereses muy altos. Si debes dinero con intereses altos, pagar esa deuda cuanto antes es casi siempre mejor idea que invertir, porque te está costando más de lo que ganarías invirtiendo.' },
-      { icon: '📈', title: 'Qué es una acción', text: 'Una acción es un pequeño trozo de una empresa. Si compras una acción de una marca que conoces, técnicamente te conviertes en dueño de una parte diminuta de esa empresa. Si a la empresa le va bien y gana dinero, el valor de tu acción normalmente también sube; si le va mal, puede bajar.', link: { label: 'Más info ↗', url: 'https://es.wikipedia.org/wiki/Acción_(finanzas)' } },
-      { icon: '🏛️', title: 'Qué es un bono', text: 'Un bono es, básicamente, un préstamo que tú le haces a una empresa o a un gobierno. A cambio de prestarles tu dinero, se comprometen a devolvértelo en una fecha concreta y a pagarte intereses mientras tanto. Suelen considerarse más estables que las acciones, aunque también suelen generar menos ganancia.', link: { label: 'Más info ↗', url: 'https://es.wikipedia.org/wiki/Bono_(finanzas)' } },
-      { icon: '🧺', title: 'Qué es un fondo de inversión', text: 'Imagina que, junto a miles de personas más, ponéis vuestro dinero en una caja común que un experto usa para comprar muchas acciones y bonos distintos a la vez. Eso es un fondo de inversión: te permite invertir en muchísimas empresas diferentes sin tener que elegir ni comprar cada una tú solo.', link: { label: 'Más info ↗', url: 'https://es.wikipedia.org/wiki/Fondo_de_inversión' } },
-      { icon: '🔀', title: 'Diversificación: no lo arriesgues todo en un sitio', text: 'Si inviertes todo tu dinero en una sola empresa y a esa empresa le va mal, puedes perderlo casi todo. Diversificar significa repartir tu dinero entre muchas inversiones distintas, para que si una va mal, las demás puedan compensarlo. Es la forma más sencilla de reducir el riesgo sin renunciar a ganar.', link: { label: 'Más info ↗', url: 'https://es.wikipedia.org/wiki/Diversificación_(finanzas)' } },
-      { icon: '🎢', title: 'Las subidas y bajadas son normales', text: 'Si un día ves que el valor de tu inversión ha bajado, no entres en pánico: es completamente normal. Los mercados suben y bajan constantemente, casi todos los días. Lo que importa de verdad no es lo que pase mañana, sino cómo evoluciona tu dinero durante muchos años seguidos.' },
-      { icon: '⚖️', title: 'Más riesgo, más ganancia potencial (y viceversa)', text: 'Como norma general, las inversiones que pueden darte más ganancias también son las que pueden hacerte perder más dinero. Si alguien te promete ganancias enormes sin ningún riesgo, desconfía: eso casi siempre es una señal de estafa, no una oportunidad real de inversión.' },
-      { icon: '🗓️', title: 'Invierte poco a poco, con constancia', text: 'No hace falta tener mucho dinero de golpe para empezar. Meter una pequeña cantidad cada mes, de forma constante, suele funcionar mejor a largo plazo que esperar a ahorrar una gran suma. Así, además, compras a distintos precios con el tiempo, en lugar de arriesgarte a comprar todo justo cuando el precio está alto.' },
-      { icon: '👨‍👩‍👧', title: 'Si eres menor de edad, necesitas ayuda de un adulto', text: 'En la mayoría de países, para invertir de forma legal necesitas haber alcanzado la mayoría de edad, o bien abrir una cuenta "custodiada" junto a un padre, madre o tutor, que queda a su nombre hasta que la alcances. Si es tu caso, habla con ellos: es un paso importante y pueden ayudarte a dar tus primeros pasos con seguridad.' },
+<main class="pane" id="pane"></main>
+<script>
+const BLOCKS = [
+  { id: 1, name: "Tu dinero antes de invertir", sub: "Lo que va antes del primer euro invertido" },
+  { id: 2, name: "Qué le hace el tiempo al dinero", sub: "Inflación, interés compuesto y por qué empezar pronto" },
+  { id: 3, name: "Qué se puede comprar", sub: "Acciones, índices, fondos, renta fija y comisiones" },
+  { id: 4, name: "El riesgo, de verdad", sub: "Qué es el riesgo y qué no diversifica un indexado" },
+  { id: 5, name: "Montar el plan", sub: "Reparto, aportaciones, costes y dónde se compra" },
+  { id: 6, name: "Que no te la cuelen", sub: "Estafas, seguridad, finfluencers y trading" },
+  { id: 7, name: "La parte difícil: tú", sub: "FOMO, miedo y mirar la app demasiado" },
+  { id: 8, name: "Lo legal y lo fiscal", sub: "Impuestos en España y qué puedes hacer según tu edad" }
+];
 
-      // NIVEL 2 — Construyendo tu conocimiento
-      { icon: '📐', title: 'Comprar siempre la misma cantidad', text: 'A esta estrategia se le llama "promediar el costo": consiste en invertir la misma cantidad de dinero cada mes, sin importar si el precio ese día está alto o bajo. Así, de forma automática, compras más cuando está barato y menos cuando está caro, sin tener que adivinar el momento perfecto para invertir.' },
-      { icon: '💼', title: 'Tu cartera: el conjunto de tus inversiones', text: 'Se llama "cartera" al conjunto de todas las inversiones que tienes: un poco de acciones, un poco de bonos, quizás algo de efectivo guardado. No se trata de elegir una sola cosa perfecta, sino de construir una combinación equilibrada que se ajuste a tus objetivos y a cuánto riesgo estás dispuesto a asumir.', link: { label: 'Más info ↗', url: 'https://es.wikipedia.org/wiki/Cartera_de_inversión' } },
-      { icon: '⚖️', title: 'Reequilibrar tu cartera de vez en cuando', text: 'Con el tiempo, algunas de tus inversiones crecerán más rápido que otras, y la mezcla original que elegiste se irá descuadrando poco a poco. Reequilibrar significa ajustarla de nuevo periódicamente, por ejemplo una vez al año, para que vuelva a parecerse al plan que decidiste al principio.' },
-      { icon: '🌍', title: 'No inviertas solo en tu país', text: 'Es tentador invertir únicamente en empresas de tu propio país porque las conoces mejor, pero eso te hace depender totalmente de cómo le vaya a esa economía en concreto. Añadir empresas de otros países y continentes a tu cartera ayuda a repartir el riesgo todavía un poco más.' },
-      { icon: '🏢', title: 'Empresas grandes y empresas pequeñas', text: 'Las empresas "grandes" (esas que ya conoces de toda la vida) suelen ser más estables, pero crecen más despacio. Las empresas "pequeñas" pueden crecer mucho más rápido, pero también son más inestables y arriesgadas. Una buena cartera suele combinar ambos tipos en distintas proporciones.' },
-      { icon: '📊', title: 'ETFs: fondos que se compran como acciones', text: 'Un ETF (fondo cotizado) es parecido a un fondo de inversión normal, agrupa muchas empresas distintas a la vez, pero se compra y se vende al instante durante el día, igual que una acción. Suelen tener comisiones más bajas, por lo que son una opción muy popular para empezar a invertir.', link: { label: 'Más info ↗', url: 'https://es.wikipedia.org/wiki/Fondo_cotizado' } },
-      { icon: '💸', title: 'Las comisiones pequeñas se comen tus ganancias', text: 'Pagar un 1% al año en comisiones puede parecer insignificante, pero a lo largo de 20 o 30 años puede reducir tus ganancias totales en varios miles de euros. Antes de invertir en algo, comprueba siempre cuánto te van a cobrar de comisión: la diferencia importa mucho más de lo que parece a simple vista.' },
-      { icon: '📅', title: '¿Cuánto tiempo vas a dejar el dinero invertido?', text: 'Si vas a necesitar el dinero pronto, por ejemplo en un año, es mejor no arriesgarlo mucho, porque no tendrás tiempo de recuperarte si baja de valor. Si no lo vas a necesitar hasta dentro de muchos años, puedes permitirte asumir algo más de riesgo, porque el tiempo juega a tu favor.' },
-      { icon: '🎢', title: '¿Cuánto riesgo puedes soportar de verdad?', text: 'No se trata solo de cuánto dinero puedes permitirte perder sobre el papel, sino de cuánto puedes soportar emocionalmente sin agobiarte demasiado. Si una bajada del mercado te va a quitar el sueño por las noches, quizás te convenga una estrategia algo más conservadora, aunque crezca más despacio.' },
-      { icon: '🏠', title: 'Invertir en inmuebles sin comprar una casa', text: 'No hace falta comprar un piso entero para invertir en el sector inmobiliario. Existen fondos especiales, llamados REIT, que reúnen el dinero de muchas personas para comprar y gestionar edificios, y luego reparten las ganancias entre todos los que invirtieron en ellos.', link: { label: 'Más info ↗', url: 'https://es.wikipedia.org/wiki/Fideicomiso_de_inversión_en_bienes_raíces' } },
-      { icon: '🪙', title: 'Oro y materias primas: un refugio distinto', text: 'El oro y otras materias primas, como el petróleo o el trigo, no generan ingresos por sí mismos, pero suelen usarse como "refugio" cuando la economía atraviesa momentos de incertidumbre, porque a veces se comportan de forma distinta al resto del mercado en general.', link: { label: 'Más info ↗', url: 'https://es.wikipedia.org/wiki/Materia_prima' } },
-      { icon: '🪙', title: 'Criptomonedas: mucho cuidado', text: 'Las criptomonedas, como el Bitcoin, son un tipo de activo digital muy nuevo y extremadamente volátil: su precio puede subir o bajar muchísimo en solo unos días. Si alguna vez decides invertir en ellas, hazlo únicamente con una cantidad pequeña que estés dispuesto a perder por completo.', link: { label: 'Más info ↗', url: 'https://es.wikipedia.org/wiki/Criptomoneda' } },
-      { icon: '💰', title: 'Dividendos: cuando la empresa te paga a ti', text: 'Algunas empresas reparten parte de sus ganancias directamente entre quienes tienen sus acciones, sin que tengas que vender nada para recibirlo. A este pago se le llama dividendo, y para muchos inversores es una forma de generar ingresos extra de manera regular a lo largo del tiempo.', link: { label: 'Más info ↗', url: 'https://es.wikipedia.org/wiki/Dividendo' } },
-      { icon: '🔍', title: 'Estudiar la empresa antes de invertir', text: 'El análisis fundamental consiste en estudiar los números reales de una empresa (cuánto gana, cuánto debe, cómo le va frente a su competencia) para intentar saber si su acción está a buen precio o no. Es la forma en que muchos inversores serios toman decisiones pensando en el largo plazo.', link: { label: 'Más info ↗', url: 'https://es.wikipedia.org/wiki/Análisis_fundamental' } },
-      { icon: '📉', title: 'Estudiar los gráficos de precios', text: 'El análisis técnico se basa en estudiar cómo se ha movido el precio de algo en el pasado para intentar predecir hacia dónde irá en el futuro. Se usa mucho más para operaciones a corto plazo que para invertir pensando en muchos años, y tiene bastantes limitaciones conocidas.', link: { label: 'Más info ↗', url: 'https://es.wikipedia.org/wiki/Análisis_técnico' } },
-      { icon: '🧠', title: 'Tu cerebro te puede jugar malas pasadas', text: 'El miedo a perderte algo, como ver a otros ganar dinero rápido y querer subirte ya, o el exceso de confianza después de un acierto, son trampas mentales muy comunes entre inversores de cualquier edad. Reconocer estos impulsos antes de actuar es tan importante como entender los números.' },
-      { icon: '🚩', title: 'Cuidado con los "gurús" de las redes sociales', text: 'Mucha gente en redes sociales promete hacerte rico rápido, presume de coches y viajes, y vende cursos carísimos sobre "el secreto" para invertir. Casi siempre es una estafa, o como mucho alguien intentando ganar dinero contigo, no contigo. Desconfía de cualquier promesa de dinero fácil y rápido.' },
+const LESSONS = [
+{
+  n: 1, b: 1, t: "Qué es el dinero y para qué sirve",
+  p: [
+    "El dinero es una herramienta de intercambio. No vale por sí mismo: un billete es papel, y su valor está en lo que puedes cambiar por él.",
+    "Suena obvio, pero casi nadie lo aplica. Acumular dinero no es un objetivo, es un medio. El objetivo es lo que quieres hacer con tu vida: mudarte, estudiar algo, cambiar de trabajo sin miedo. El dinero es una de las cosas que te dan opciones para hacerlo.",
+    "Invertir es poner ese dinero a trabajar en vez de tenerlo quieto. Ni más romántico ni más complicado."
+  ],
+  r: "El dinero es un medio. Antes de preguntarte cuánto quieres, pregúntate para qué.",
+  q: { t: "¿Cuál es la forma más útil de pensar en el dinero?", o: ["Como un objetivo en sí mismo: cuanto más, mejor", "Como una herramienta que te compra opciones para hacer cosas", "Como una puntuación que mide lo bien que lo estás haciendo"], c: 1, e: "El dinero no vale por sí mismo. Vale por lo que te permite hacer, y eso es lo que tienes que definir antes de decidir cuánto necesitas." },
+  x: "Escribe tres cosas concretas para las que quieres dinero en los próximos diez años. Sin cifras todavía, solo las tres cosas."
+},
+{
+  n: 2, b: 1, t: "Lo que entra y lo que sale",
+  p: [
+    "Tu dinero se mueve en dos direcciones: entra (nómina, trabajos sueltos, regalos) y sale (comida, transporte, alquiler, ocio, suscripciones). La diferencia es lo único que puedes ahorrar o invertir. Sin ese número, todo lo demás es teoría.",
+    "Casi todo el mundo se equivoca al estimarlo, y siempre en la misma dirección: cree que gasta menos de lo que gasta. La razón es que los gastos pequeños y repetidos no se recuerdan. La suscripción de 9,99 € que no usas no duele nunca, y son 120 € al año."
+  ],
+  r: "El dinero que no cuentas es exactamente el que desaparece.",
+  q: { t: "¿Por qué casi todo el mundo cree que gasta menos de lo que gasta?", o: ["Porque los bancos ocultan parte de los movimientos", "Porque los gastos pequeños y repetidos no se recuerdan", "Porque la inflación distorsiona las cifras del año pasado"], c: 1, e: "Los gastos grandes se recuerdan; los de 4 € repetidos treinta veces, no. Ahí es donde se esconde tu capacidad de ahorro." },
+  x: "Apunta durante siete días todo lo que entra y todo lo que sale. Mira el historial del banco, el de Bizum y las suscripciones del móvil (iPhone: Ajustes → tu nombre → Suscripciones; Android: Play Store → Pagos y suscripciones)."
+},
+{
+  n: 3, b: 1, t: "El presupuesto: de dónde sale el dinero para invertir",
+  p: [
+    "Un presupuesto no es una lista de prohibiciones. Es un mapa de dónde va tu dinero, hecho para que las decisiones las tomes tú y no la inercia.",
+    "Coge lo que apuntaste en la lección anterior, agrupa los gastos por categoría (comida, transporte, ocio, ropa, suscripciones) y mira cuál se lleva más de lo que esperabas. Casi siempre hay una sorpresa, y esa sorpresa es tu margen de maniobra.",
+    "No hay que recortar nada por obligación. Pero si quieres invertir 50 € al mes, esos 50 € tienen que salir de algún sitio concreto, y el presupuesto te dice de cuál."
+  ],
+  r: "Primero entiende dónde va tu dinero. Después decide si quieres cambiarlo.",
+  q: { t: "¿Para qué sirve principalmente un presupuesto?", o: ["Para ver dónde va tu dinero y poder decidir tú en vez de la inercia", "Para prohibirte los caprichos hasta que ahorres lo suficiente", "Para calcular cuánto vas a ganar invirtiendo el año que viene"], c: 0, e: "Un presupuesto que solo prohíbe no dura seis meses. Uno que informa te deja decidir con datos." },
+  x: "Agrupa los gastos de tu semana en categorías y señala la que más te haya sorprendido. Esa es tu palanca."
+},
+{
+  n: 4, b: 1, t: "Gasto necesario y gasto elegido",
+  p: [
+    "Hay gastos que no puedes evitar: comer, moverte, el alquiler, el móvil. Y hay gastos que eliges: salir, ropa que no necesitas, juegos, caprichos.",
+    "Los dos son legítimos. Nadie tiene que vivir como un monje para invertir, y un plan que te hace infeliz no dura seis meses. Pero conviene saber cuál es cuál, porque el gasto elegido es donde vive tu capacidad de invertir. Si no los distingues, acabas creyendo que no te sobra nada cuando en realidad sí."
+  ],
+  r: "No hay gastos buenos ni malos. Hay gastos que decides y gastos que te deciden.",
+  q: { t: "¿Por qué conviene separar gasto necesario de gasto elegido?", o: ["Porque el gasto elegido es donde está tu margen real para invertir", "Porque el gasto elegido es siempre un error que hay que eliminar", "Porque Hacienda trata los dos de forma distinta"], c: 0, e: "No se trata de eliminar el gasto elegido, sino de saber que existe. Es la única parte sobre la que puedes decidir." },
+  x: "Marca cada gasto de tu semana como necesario o elegido. Suma los elegidos. Ese número es tu margen máximo teórico."
+},
+{
+  n: 5, b: 1, t: "El colchón de emergencia",
+  p: [
+    "Antes de invertir un euro va el colchón: dinero disponible al momento para imprevistos. Se te rompe el portátil, se te estropea la moto, pierdes un trabajo temporal.",
+    "La recomendación habitual para un adulto con gastos fijos es el equivalente a entre tres y seis meses de gastos, pero es una orientación, no una ley. Pon tu propio número mirando lo que gastas de verdad.",
+    "Ese dinero <strong>no se invierte</strong>. Va en una cuenta, quieto y aburrido, y su único trabajo es que nunca tengas que vender una inversión con prisa. Vender con prisa es como se pierde dinero de verdad."
+  ],
+  r: "El colchón no está para rentar. Está para que no tengas que vender nada en el peor momento.",
+  q: { t: "¿Cuál es el trabajo del colchón de emergencia?", o: ["Darte la rentabilidad más alta posible sin riesgo", "Servir de primer paso para acostumbrarte a invertir", "Estar disponible al momento para que nunca tengas que vender una inversión con prisa"], c: 2, e: "El colchón no compite en rentabilidad. Compite en estar ahí el día malo, y por eso va en una cuenta aburrida." },
+  x: "Calcula tu número: suma tus gastos de un mes y multiplícalo por tres. Anótalo. Ese es tu objetivo antes de invertir nada."
+},
+{
+  n: 6, b: 1, t: "Deudas: cuáles duelen y cuáles no",
+  p: [
+    "No todas las deudas son iguales. Lo que las distingue es el tipo de interés.",
+    "Una hipoteca a tipo bajo para comprar algo que conservas es una cosa. Una tarjeta <em>revolving</em>, cuyos tipos en España se sitúan habitualmente por encima del 18-20% TAE, es otra completamente distinta. La diferencia no es moral, es aritmética: si pagas un 20% por un dinero, ninguna inversión razonable te va a dar más que eso de forma fiable.",
+    "De ahí sale una de las decisiones más fáciles que vas a tomar: <strong>quitarte una deuda al 20% equivale a una inversión que rentase un 20% seguro</strong>. Y una inversión que rente un 20% seguro no existe."
+  ],
+  r: "Pagar una deuda cara es la mejor inversión garantizada que vas a encontrar.",
+  q: { t: "Tienes 1.000 € y una deuda de tarjeta al 20% TAE. ¿Qué hace más por ti?", o: ["Invertirlos en un fondo indexado global", "Amortizar la deuda", "Repartirlo: mitad y mitad, para diversificar"], c: 1, e: "Quitarte un 20% de coste es un 20% de rentabilidad segura. Ninguna inversión te da eso garantizado, así que la deuda cara va primero, siempre." },
+  x: "Lista todas tus deudas con su TAE al lado (viene en el contrato o en la app). Ordénalas de mayor a menor interés. Esa lista es tu orden de ataque."
+},
+{
+  n: 7, b: 1, t: "Tarjetas de crédito y pagos aplazados",
+  p: [
+    "Una tarjeta de <strong>débito</strong> gasta dinero que ya tienes. Una de <strong>crédito</strong> te presta dinero que devuelves después. La segunda no es mala en sí: si pagas la factura completa cada mes, no pagas intereses. El problema es el modo <em>revolving</em>, donde pagas una cuota pequeña y el resto genera intereses altísimos que se acumulan durante años.",
+    "Los pagos aplazados tipo «compra ahora, paga después» (Klarna, Sequra, el pago en tres plazos de muchas tiendas) funcionan igual: parecen gratis, y lo son mientras pagas a tiempo. En cuanto te retrasas aparecen comisiones de demora.",
+    "Y hay un efecto menos visible: repartes una compra en trozos pequeños, cada trozo parece inofensivo, y acabas con cuatro o cinco compromisos a la vez sin idea clara de cuánto debes en total."
+  ],
+  r: "Si necesitas aplazar el pago, es que la compra no cabía en tu presupuesto.",
+  q: { t: "¿Cuándo una tarjeta de crédito te cuesta intereses?", o: ["Siempre, por el hecho de usarla", "Cuando no pagas la factura completa cada mes, especialmente en modo revolving", "Nunca, si es de un banco español"], c: 1, e: "Pagando el total cada mes no hay intereses. El coste aparece con el aplazamiento, y el revolving es su versión más cara." },
+  x: "Entra en la app de tu banco y comprueba si tu tarjeta está en modo pago total o en modo aplazado. Si está aplazada y no lo sabías, cámbiala."
+},
+{
+  n: 8, b: 1, t: "Nunca invertir con dinero prestado",
+  p: [
+    "Te lo van a ofrecer, y antes de lo que crees. Se llama <strong>apalancamiento</strong>: operar con más dinero del que tienes, prestado por la propia plataforma. La publicidad siempre lo cuenta igual: «multiplica tus ganancias».",
+    "Multiplica las dos direcciones. Si el mercado sube un 10%, ganas más. Si baja un 10%, pierdes más. Y si baja lo suficiente, la plataforma cierra tu posición automáticamente para cobrarse lo suyo: puedes perder <strong>todo lo depositado en cuestión de días, o de horas</strong>.",
+    "Un matiz que conviene decir con precisión, porque circula muy exagerado: en la Unión Europea, la normativa sobre CFDs obliga a que un cliente minorista tenga protección contra saldo negativo, es decir, que no acabe debiendo dinero al bróker por esas posiciones. Eso no es ningún consuelo (perder el 100% sigue siendo perder el 100%) y esa protección <strong>no cubre otros productos apalancados</strong> como los futuros, las opciones vendidas o el crédito para comprar acciones, donde la pérdida sí puede superar lo que pusiste."
+  ],
+  r: "Se invierte con dinero que ya es tuyo. Sin excepciones.",
+  q: { t: "Sobre la protección contra saldo negativo en la UE, ¿qué es cierto?", o: ["Se aplica a los CFDs para minoristas, pero no a futuros, opciones vendidas ni crédito del bróker", "Cubre cualquier producto apalancado, así que el riesgo real es bajo", "Te devuelve el dinero perdido si la plataforma cierra tu posición"], c: 0, e: "Solo evita que acabes debiendo dinero por CFDs. Perder el 100% de lo depositado sigue siendo perfectamente posible, y otros productos apalancados no tienen ni siquiera ese límite." },
+  x: "Si ya tienes cuenta en alguna plataforma de inversión, busca en los ajustes si tiene margen o apalancamiento activado. Desactívalo."
+},
+{
+  n: 9, b: 2, t: "La inflación",
+  p: [
+    "La inflación es la subida general de los precios. Cuando los precios suben, el mismo billete compra menos.",
+    "Con números redondos: si guardas 100 € en un cajón y los precios suben un 3% cada año, dentro de 10 años esos 100 € comprarán lo que hoy compran unos 74 €. No te ha robado nadie y el número de tu cuenta no ha bajado: simplemente todo lo demás cuesta más. Por eso es una pérdida difícil de ver.",
+    "En España la inflación la mide el IPC y la publica el INE cada mes. <strong>No memorices la cifra actual: memoriza que se mira en ine.es.</strong>"
+  ],
+  r: "El dinero parado no está quieto. Encoge.",
+  l: [{ label: "INE — Índice de Precios de Consumo", url: "https://www.ine.es" }],
+  q: { t: "Guardas 100 € en efectivo durante 10 años con una inflación del 3% anual. ¿Qué pasa?", o: ["Sigues teniendo 100 € y el mismo poder de compra", "Sigues teniendo 100 €, pero compran lo que hoy compran unos 74 €", "Tienes menos de 100 € porque el banco cobra comisiones"], c: 1, e: "El número no cambia; lo que cambia es lo que puedes comprar con él. Por eso «no invertir» tampoco es gratis." },
+  x: "Entra en ine.es y busca el IPC del último mes publicado. Anota la cifra y la fecha. Vas a necesitarla para comparar cualquier rentabilidad."
+},
+{
+  n: 10, b: 2, t: "Rentabilidad nominal y rentabilidad real",
+  p: [
+    "La rentabilidad <strong>nominal</strong> es el número que te dicen. La <strong>real</strong> es ese número menos la inflación, y es la única que te dice si has ganado poder de compra.",
+    "Si un depósito paga un 2% y la inflación es del 3%, tu rentabilidad nominal es +2% y la real, aproximadamente, −1%. Tienes más euros y compras menos cosas.",
+    "Esto explica por qué «no invertir» no es la opción segura que parece. Tener el dinero parado también es una decisión, y tiene un coste."
+  ],
+  r: "Compara siempre con la inflación. Si rentas menos que ella, estás perdiendo.",
+  q: { t: "Un depósito paga un 2% y la inflación es del 3%. ¿Qué ha pasado con tu dinero?", o: ["Has ganado un 2% de poder de compra", "Has perdido alrededor de un 1% de poder de compra", "Ni ganas ni pierdes: el depósito está garantizado"], c: 1, e: "Rentabilidad real ≈ nominal − inflación. Tienes más euros y compras menos cosas: eso es una pérdida real, aunque el saldo suba." },
+  x: "Mira el interés que paga la cuenta donde tienes el dinero ahora mismo y réstale el IPC que anotaste. ¿Sale positivo o negativo?"
+},
+{
+  n: 11, b: 2, t: "Interés simple e interés compuesto",
+  p: [
+    "Interés <strong>simple</strong>: ganas siempre sobre lo que pusiste. 100 € al 7% dan 7 € cada año, para siempre.",
+    "Interés <strong>compuesto</strong>: lo que ganas también empieza a ganar. El primer año ganas 7 € sobre 100. El segundo, 7,49 € sobre 107. El tercero, 8,01 € sobre 114,49. Al principio la diferencia es ridícula; a treinta años es enorme, porque la curva se acelera.",
+    "Ese es el motor de la inversión a largo plazo, y también la razón por la que las deudas caras son tan peligrosas: el interés compuesto funciona igual de bien en tu contra."
+  ],
+  r: "El interés compuesto es lento al principio y brutal al final. Por eso hay que darle tiempo.",
+  q: { t: "¿Qué diferencia al interés compuesto del simple?", o: ["Que el compuesto paga un tipo más alto", "Que el compuesto solo se aplica a los fondos de inversión", "Que en el compuesto lo que ganas también empieza a generar ganancias"], c: 2, e: "El tipo puede ser el mismo. La diferencia es que en el compuesto los intereses se quedan dentro y también trabajan." },
+  x: "Abre la calculadora de interés compuesto de esta app (pestaña Calculadoras) y prueba la misma aportación a 10 años y a 40. Mira cuánto de la diferencia es dinero tuyo y cuánto son intereses."
+},
+{
+  n: 12, b: 2, t: "La regla del 72",
+  p: [
+    "Un atajo para calcular de cabeza: divide 72 entre la rentabilidad anual en porcentaje y obtienes, aproximadamente, cuántos años tarda el dinero en doblarse.",
+    "Al 2%: 36 años. Al 6%: 12 años. Al 7%: unos 10 años.",
+    "Es una aproximación y funciona razonablemente bien entre el 4% y el 10%. Sirve para dos cosas: entender por qué una diferencia pequeña de rentabilidad cambia tanto el resultado, y detectar promesas absurdas. Si alguien te ofrece un 30% anual «seguro», la regla dice que doblarías el dinero cada dos años y medio de forma sostenida. Nadie hace eso. Nadie."
+  ],
+  r: "72 dividido entre la rentabilidad son los años que tarda en doblarse.",
+  q: { t: "Alguien te promete un 24% anual garantizado. ¿Qué dice la regla del 72?", o: ["Que doblarías el dinero cada 3 años de forma sostenida, algo que nadie consigue", "Que es una rentabilidad alta pero plausible a largo plazo", "Que tardarías 24 años en doblar el dinero"], c: 0, e: "72 ÷ 24 = 3. Doblar cada tres años sin fallar significa multiplicar por más de mil en treinta años. Quien ofrece eso no te está ofreciendo una inversión." },
+  x: "Coge la última promesa de rentabilidad que hayas visto en redes y aplícale la regla. Calcula en cuánto se convertirían 1.000 € en 20 años si fuera cierta."
+},
+{
+  n: 13, b: 2, t: "Por qué empezar pronto importa más que empezar con mucho",
+  p: [
+    "Dos personas aportan 30 € al mes. Una empieza a los 20; la otra, a los 33. Ambas paran a los 65 y suponemos un 7% anual.",
+    "Empezando a los 20: 45 años aportando, 16.200 € puestos de su bolsillo. Empezando a los 33: 32 años aportando, 11.520 € puestos.",
+    "La diferencia en lo aportado es de menos de 5.000 €. El resultado final de la primera es más del doble de grande. Los trece años extra no valen por el dinero que metes en ellos, sino porque son trece años en los que las ganancias generan más ganancias.",
+    "Si estás en la veintena tienes lo único de la inversión que no se puede comprar después: tiempo por delante."
+  ],
+  r: "El tiempo hace más que la cantidad. Empezar pequeño y pronto gana a empezar grande y tarde.",
+  q: { t: "¿Por qué valen tanto los primeros años de aportación?", o: ["Porque los mercados suben más cuando eres joven", "Porque son los años que más tiempo tienen por delante para componer", "Porque las comisiones son menores al principio"], c: 1, e: "Un euro aportado a los 20 tiene 45 años para componer; uno aportado a los 50, quince. El valor está en el tiempo que le queda por delante, no en el año en que lo metes." },
+  x: "En la calculadora, compara empezar hoy con empezar dentro de 5 años, con la misma aportación mensual. Anota la diferencia: ese es el precio de esperar."
+},
+{
+  n: 14, b: 2, t: "Los supuestos no son promesas",
+  p: [
+    "Esta lección corrige a todas las anteriores, así que léela dos veces.",
+    "El «7% anual» de los ejemplos <strong>no es un dato</strong>. Es un supuesto, tomado de la media histórica aproximada de la bolsa mundial a muy largo plazo, y usado para poder hacer una cuenta. Los mercados no suben un 7% cada año: suben un 20%, caen un 15%, se quedan planos tres años. La media solo existe si miras décadas hacia atrás, y el pasado no obliga al futuro a nada.",
+    "Un ejemplo real: el índice japonés Nikkei 225 alcanzó su máximo en 1989 y <strong>tardó hasta febrero de 2024 en volver a superarlo</strong>. Treinta y cuatro años. Alguien que invirtió en aquel pico y necesitaba el dinero en 2010 no encontró ningún consuelo en las medias históricas.",
+    "Diversificar globalmente reduce mucho ese riesgo respecto a apostar a un solo país, pero no lo elimina."
+  ],
+  r: "Los ejemplos con porcentajes sirven para entender el mecanismo, nunca para predecir tu resultado.",
+  q: { t: "¿Qué demuestra el caso del Nikkei 225 (máximo en 1989, recuperado en 2024)?", o: ["Que la bolsa japonesa es una mala inversión", "Que hay que vender siempre antes de una caída", "Que un plazo largo no garantiza recuperar: apostar a un solo país puede tardar décadas"], c: 2, e: "No es un argumento contra invertir, es un argumento contra confundir una media histórica con una promesa, y contra concentrarlo todo en un país." },
+  x: "Vuelve a mirar el resultado que te dio la calculadora en la lección anterior y escribe al lado: «supuesto, no predicción». Es el hábito mental que evita más disgustos."
+},
+{
+  n: 15, b: 3, t: "Una acción es un trozo de empresa",
+  p: [
+    "Una acción no es un número que sube y baja en una pantalla. Es un título de propiedad: dice que una parte de esa empresa (de sus fábricas, sus tiendas, su marca y sus beneficios) es tuya. Si la empresa está dividida en mil millones de acciones y compras una, eres dueño de una milmillonésima parte. Es poco, pero es propiedad real.",
+    "Siendo dueño puedes ganar de dos maneras. Por <strong>revalorización</strong>: compras a 100 € y años después vale 130 €. Y por <strong>dividendo</strong>: la empresa reparte parte de sus beneficios y a ti te llega tu trocito. Las dos juntas son la rentabilidad total, y ninguna está prometida.",
+    "La otra cara, que conviene decir primero y no al final: si la empresa va mal, tu trozo vale menos. Si quiebra, los accionistas cobran los últimos, y muchas veces no queda nada."
+  ],
+  r: "Si no sabes explicar cómo gana dinero una empresa, no sabes qué estás comprando.",
+  q: { t: "Si una empresa quiebra, ¿qué lugar ocupan los accionistas al cobrar?", o: ["Los primeros, por ser los dueños", "En igualdad con los acreedores", "Los últimos, y muchas veces no queda nada"], c: 2, e: "Ser dueño significa cobrar lo que sobra después de todos los demás. Ese es el precio de la parte alta de la rentabilidad." },
+  x: "Elige una empresa cuyos productos uses. Escribe en dos frases cómo gana dinero exactamente. Si no puedes, ya has aprendido algo."
+},
+{
+  n: 16, b: 3, t: "El dividendo no es dinero gratis",
+  p: [
+    "Esta es una de las confusiones más caras entre principiantes.",
+    "Cuando una empresa reparte un dividendo, ese dinero sale de la empresa. Y como la empresa ahora vale menos (tiene menos dinero dentro), <strong>el día del reparto la acción baja aproximadamente el importe del dividendo</strong>. No has ganado nada nuevo: has movido dinero de un bolsillo (el valor de tu acción) a otro (tu cuenta).",
+    "Y encima, en España, ese movimiento tiene un coste: los dividendos tributan como rendimiento del capital mobiliario y se aplica una <strong>retención del 19% en el momento del pago</strong>. Cobrar un dividendo adelanta el pago de un impuesto que, de no haberlo cobrado, se habría quedado creciendo dentro de la inversión.",
+    "Por eso perseguir acciones «que pagan muchos dividendos» es un error clásico de principiante."
+  ],
+  r: "Un dividendo no crea valor. Lo saca de la inversión, y de paso pasa por Hacienda.",
+  q: { t: "El día que una empresa reparte un dividendo, ¿qué le pasa a la acción?", o: ["Sube, porque el reparto es una buena señal", "Baja aproximadamente el importe del dividendo", "No le afecta: el dividendo lo paga aparte el bróker"], c: 1, e: "El dinero sale de la empresa, así que la empresa vale menos. Has cambiado valor de la acción por efectivo, y encima con un 19% retenido." },
+  x: "Busca en Google «fecha ex dividendo» de una empresa grande española y mira qué hizo el precio ese día. Compruébalo tú, no te fíes de esta lección."
+},
+{
+  n: 17, b: 3, t: "Qué es un índice",
+  p: [
+    "Un índice es una lista de empresas construida con una regla. El IBEX 35 son 35 grandes empresas españolas. El S&P 500, unas 500 estadounidenses. El MSCI World reúne en torno a 1.300 empresas grandes y medianas de 23 países desarrollados; la cifra exacta cambia en cada revisión y está en la ficha del índice, en msci.com.",
+    "Un índice <strong>no se compra</strong>. Es un termómetro: mide cómo le va a ese grupo. Cuando en las noticias dicen «la bolsa ha subido un 2%», están diciendo que un índice concreto ha subido."
+  ],
+  r: "El índice mide. Lo que se compra son los productos que lo replican.",
+  l: [{ label: "MSCI World — composición y pesos", url: "https://www.msci.com/indexes/index/990100/msci-world-index" }],
+  q: { t: "¿Se puede comprar un índice?", o: ["Sí, se compra directamente en bolsa como una acción", "No: es una medida. Se compran productos que lo replican, como un fondo indexado", "Solo los índices españoles, a través del Tesoro"], c: 1, e: "El índice es el termómetro. El fondo indexado es el producto que lo copia y ese sí se compra." },
+  x: "Entra en msci.com, busca el MSCI World y mira cuántas empresas tiene hoy y cuánto pesa cada país. Es la ficha que vas a consultar durante años."
+},
+{
+  n: 18, b: 3, t: "Fondos indexados",
+  p: [
+    "Un fondo indexado sí se compra. Es un bote común de dinero de miles de partícipes que se reparte automáticamente entre todas las empresas del índice, en su misma proporción.",
+    "Con una sola aportación pequeña acabas siendo dueño de un trocito minúsculo de cientos o miles de empresas repartidas por el mundo. Nadie decide qué empresa va a subir: se compran todas según su peso. Precisamente por eso cuesta tan poco, y ese coste bajo es la mayor parte de su ventaja.",
+    "Verás en su nombre las siglas <strong>UCITS</strong>: significa que cumple la normativa europea sobre cómo debe construirse y vigilarse un fondo (diversificación, liquidez, transparencia, depositario independiente). Es un requisito mínimo razonable, pero no es un sello de calidad: hay fondos UCITS caros y malos."
+  ],
+  r: "Un fondo indexado da diversificación instantánea a coste mínimo. Es la herramienta con la que empieza casi todo el mundo que invierte bien.",
+  q: { t: "¿Qué significa que un fondo sea UCITS?", o: ["Que cumple la normativa europea sobre cómo debe construirse y vigilarse", "Que su rentabilidad está garantizada por la Unión Europea", "Que ha sido premiado por su gestión"], c: 0, e: "UCITS es un mínimo regulatorio, no un sello de calidad ni una garantía de resultados. Hay fondos UCITS caros y mediocres." },
+  x: "Busca el nombre completo de un fondo indexado global cualquiera y localiza en él las siglas UCITS y la palabra Acc o Dist. Ya estás leyendo fichas."
+},
+{
+  n: 19, b: 3, t: "ETFs y fondos: la diferencia que importa en España",
+  p: [
+    "Un <strong>ETF</strong> hace lo mismo que un fondo indexado, pero cotiza en bolsa: se compra y se vende durante el día, como una acción.",
+    "En España hay una diferencia práctica que decide la elección para la mayoría de la gente: la ley del IRPF permite <strong>traspasar</strong> dinero de un fondo de inversión a otro sin tributar en ese momento, conservando la antigüedad y el valor de compra originales. Los ETFs quedaron expresamente fuera de esa ventaja.",
+    "Traducido: con fondos puedes cambiar de gestora, corregir un error o rebalancear tu cartera sin pagar impuestos por el camino. Con ETFs, cada venta es un hecho imponible. Para alguien que va a invertir durante décadas, esa diferencia se acumula."
+  ],
+  r: "En España, el traspaso sin peaje fiscal es la razón principal para preferir fondos indexados a ETFs.",
+  l: [{ label: "Agencia Tributaria — traspasos entre fondos", url: "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2023/c11-ganancias-perdidas-patrimoniales/determinacion-importe-ganancias-perdidas-patrimon-especificas/transmisiones-reembolsos-acciones-iic/regimen-especial-diferimiento-tributacion.html" }],
+  q: { t: "¿Cuál es la ventaja fiscal de los fondos frente a los ETFs en España?", o: ["Los fondos no tributan nunca", "Los ETFs pagan un tipo más alto en el IRPF", "Se puede traspasar de un fondo a otro sin tributar en ese momento; los ETFs quedaron fuera"], c: 2, e: "El traspaso difiere el impuesto y conserva la antigüedad. Con ETFs, cada venta es un hecho imponible aunque reinviertas al momento." },
+  x: "Escribe en una nota: «fondo = traspasable, ETF = no». Es la regla que más te va a ahorrar en veinte años."
+},
+{
+  n: 20, b: 3, t: "Acumulación y distribución",
+  p: [
+    "Muchos fondos y ETFs existen en dos versiones, y elegir mal cuesta dinero. Otros solo tienen una: compruébalo en su ficha antes de descartarlo.",
+    "<strong>De acumulación (Acc):</strong> los dividendos que cobran las empresas del fondo se reinvierten dentro del fondo automáticamente. No te llega nada a la cuenta, no hay retención, y ese dinero sigue componiendo. Solo tributas el día que reembolsas.",
+    "<strong>De distribución o reparto (Dist):</strong> el fondo te paga esos dividendos periódicamente. Te llegan a la cuenta ya con la retención del 19% aplicada, y si querías reinvertirlos tienes que hacerlo tú a mano, con menos dinero del que había.",
+    "Para alguien joven que está construyendo capital a largo plazo y no necesita ingresos, la versión de acumulación es casi siempre la que tiene sentido."
+  ],
+  r: "Si no necesitas el dinero ahora, elige acumulación. Deja que componga sin pasar por Hacienda cada año.",
+  q: { t: "Estás construyendo capital a 30 años y no necesitas ingresos. ¿Qué versión encaja?", o: ["Acumulación, porque reinvierte dentro sin retención anual", "Distribución, para ver el dinero entrar cada trimestre", "Da igual: el resultado fiscal es idéntico"], c: 0, e: "En distribución te retienen el 19% cada vez que reparten, y ese dinero ya no compone. En acumulación el impuesto se pospone al reembolso." },
+  x: "Coge cualquier fondo indexado global y comprueba en su ficha si es Acc o Dist. Si dice Dist, busca su versión Acc."
+},
+{
+  n: 21, b: 3, t: "Renta fija: prestar en vez de poseer",
+  p: [
+    "Hay dos formas de poner dinero a trabajar. Con acciones eres <strong>dueño</strong>. Con renta fija eres <strong>prestamista</strong>.",
+    "Cuando compras renta fija le prestas dinero a alguien (un Estado o una empresa) a cambio de un interés pactado de antemano y de que te devuelvan el dinero en una fecha concreta.",
+    "«Renta fija» <strong>no significa «sin riesgo»</strong>. Significa que el interés está fijado. Hay dos riesgos reales: que quien te debe el dinero no pueda devolverlo, y que si vendes antes del vencimiento el precio haya bajado. Esto último ocurre cuando suben los tipos de interés: los bonos antiguos, que pagan menos, valen menos. En 2022 muchos fondos de renta fija cayeron con fuerza y pilló por sorpresa a gente que creía estar en el sitio seguro."
+  ],
+  r: "Renta fija es prestar; acciones es poseer. Ni lo primero es seguro del todo ni lo segundo es una lotería.",
+  q: { t: "¿Por qué cae el precio de un bono cuando suben los tipos de interés?", o: ["Porque los bonos antiguos pagan menos que los nuevos y valen menos en el mercado", "Porque el emisor deja de pagar intereses", "Porque la inflación anula el cupón"], c: 0, e: "Nadie te comprará un bono que paga el 1% al mismo precio si los nuevos pagan el 4%. Si lo mantienes hasta vencimiento no te afecta; si vendes antes, sí." },
+  x: "Busca «fondos de renta fija 2022» y mira qué pasó. Es el mejor recordatorio de que fija no significa segura."
+},
+{
+  n: 22, b: 3, t: "Letras del Tesoro",
+  p: [
+    "Es el ejemplo más claro de renta fija en España: le prestas dinero al Estado español a corto plazo.",
+    "<strong>Plazos:</strong> 3, 6, 9 y 12 meses. El plazo máximo son 12 meses. <strong>Se emiten al descuento:</strong> no pagan cupón. Pagas menos del nominal (por ejemplo, 975 € por una Letra de 1.000 €) y al vencimiento recibes los 1.000 €. Esa diferencia es tu rendimiento. <strong>Importe mínimo:</strong> 1.000 €, en múltiplos de esa cantidad.",
+    "<strong>Dónde:</strong> en las subastas del Tesoro a través de tesoro.es (Cuenta Directa), sin comisiones al suscribir en subasta ni al vencimiento (vender antes de tiempo en el mercado secundario sí tiene coste), o a través de tu banco, que normalmente cobra.",
+    "<strong>Fiscalidad:</strong> el rendimiento tributa en la base del ahorro, pero <strong>no te retienen nada al cobrarlo</strong>. Eres tú quien lo declara. Que no haya retención no significa que no haya impuesto: es el error más común con este producto."
+  ],
+  r: "Las Letras son para dinero con fecha cercana y conocida. Máximo 12 meses, y el tipo se mira el día que vas a comprar.",
+  l: [{ label: "Tesoro Público — subastas y resultados", url: "https://www.tesoro.es" }],
+  q: { t: "Sobre la fiscalidad de las Letras del Tesoro, ¿qué es cierto?", o: ["No tributan, por ser deuda del Estado", "Te retienen el 19% al vencimiento, como en los fondos", "Tributan en la base del ahorro, pero no te retienen nada: lo declaras tú"], c: 2, e: "La ausencia de retención engaña a mucha gente. El impuesto existe igual y aparece en tu declaración." },
+  x: "Entra en tesoro.es, busca el resultado de la última subasta de Letras a 12 meses y compáralo con el IPC que anotaste en la lección 9."
+},
+{
+  n: 23, b: 3, t: "El TER: el número que más manda",
+  p: [
+    "El <strong>TER</strong> (Total Expense Ratio, o gastos corrientes) es lo que te cuesta un fondo cada año, en porcentaje sobre el dinero que tienes dentro. Se descuenta a diario del valor del fondo, así que nunca lo ves salir de tu cuenta, pero lo pagas igual.",
+    "Órdenes de magnitud habituales: un fondo indexado suele moverse en décimas de punto porcentual; muchos fondos de gestión activa comercializados en bancos cobran varias veces más. Mira siempre el número concreto, no la categoría.",
+    "Por qué importa tanto: la rentabilidad del mercado no la controlas, pero el TER sí, y se cobra todos los años, ganes o pierdas. Sobre décadas, una diferencia de un punto porcentual largo se lleva una parte muy grande del resultado final. No es una décima cualquiera: es el mayor factor que está en tu mano.",
+    "Lo encuentras en el <strong>DFI/KID</strong> del fondo, un documento de dos o tres páginas, obligatorio por ley, que puedes descargar antes de invertir un euro."
+  ],
+  r: "La rentabilidad es una promesa; la comisión es un hecho. Mira el TER antes que nada.",
+  q: { t: "¿Por qué el TER es el factor más importante que sí controlas?", o: ["Porque una comisión alta suele indicar que el fondo va a rendir más", "Porque se cobra todos los años, ganes o pierdas, y tú eliges cuál pagas", "Porque solo lo cobran los fondos malos"], c: 1, e: "No puedes elegir lo que hará el mercado. Sí puedes elegir cuánto pagas cada año por participar en él, y eso se acumula durante décadas." },
+  x: "Descarga el DFI/KID de un fondo indexado global y localiza los «gastos corrientes». Haz lo mismo con un fondo que te haya ofrecido tu banco. Compara."
+},
+{
+  n: 24, b: 4, t: "Qué es el riesgo (y qué no)",
+  p: [
+    "Riesgo no es «que baje». Riesgo es <strong>acabar sin el dinero que necesitas cuando lo necesitas</strong>.",
+    "Esa definición cambia las decisiones. Si tienes 1.000 € que no vas a tocar en 20 años, que caigan un 30% el año que viene es incómodo pero no es un problema real: no ibas a usarlos. Si tienes 1.000 € que necesitas en seis meses para la fianza de un piso, esa misma caída sí lo es, porque te obliga a vender abajo.",
+    "Mismo producto, mismo movimiento, riesgo completamente distinto. Lo que cambia es cuándo necesitas el dinero."
+  ],
+  r: "El riesgo no está en el producto. Está en la relación entre el producto y tu calendario.",
+  q: { t: "Dos personas tienen el mismo fondo, que cae un 30%. ¿Quién asume riesgo real?", o: ["La que necesita ese dinero en seis meses", "Las dos por igual: el producto es el mismo", "La que lleva más años invertida"], c: 0, e: "El riesgo lo define tu calendario. Una caída solo hace daño si te obliga a vender en el peor momento." },
+  x: "Coge cada bolsa de dinero que tengas y ponle una fecha: cuándo lo vas a necesitar. Sin fecha no se puede elegir producto."
+},
+{
+  n: 25, b: 4, t: "Volatilidad no es riesgo (pero el plazo no borra el riesgo)",
+  p: [
+    "<strong>Volatilidad</strong> es cuánto se mueve el precio arriba y abajo. Es una medida estadística, no un veredicto.",
+    "Confundirla con el riesgo lleva a errores en las dos direcciones: gente que evita un fondo volátil que le convenía perfectamente para 25 años, y gente que se refugia en un depósito que le va comiendo poder de compra en silencio.",
+    "Ahora el matiz importante, porque aquí mucha divulgación miente por simplificación: <strong>un plazo largo reduce la probabilidad de acabar en pérdidas, pero no elimina el riesgo</strong>. «A 20 años la bolsa siempre sube» es una frase falsa; lo cierto es que históricamente ha sido muy probable que subiera, y probable no es seguro."
+  ],
+  r: "El plazo largo mejora tus probabilidades. No te da una garantía.",
+  q: { t: "«A 20 años la bolsa siempre sube». ¿Qué tiene de incorrecto?", o: ["Nada: es una regla comprobada", "Que el plazo correcto son 10 años, no 20", "Que confunde muy probable con seguro; el plazo mejora las probabilidades pero no garantiza nada"], c: 2, e: "Históricamente ha sido muy probable, y eso es una buena razón para invertir a largo plazo. Pero una probabilidad alta no es una garantía, y quien te la vende como tal te está simplificando de más." },
+  x: "Escribe con tus palabras la diferencia entre volatilidad y riesgo, en dos frases. Si no te sale, vuelve a la lección 24."
+},
+{
+  n: 26, b: 4, t: "El horizonte temporal",
+  p: [
+    "De todo lo anterior sale la regla más práctica del curso. Antes de elegir dónde poner un dinero, pregunta cuándo lo vas a necesitar.",
+    "<strong>Menos de 3 años:</strong> nada de bolsa. Cuenta remunerada, depósito o Letras. Ten en cuenta que las Letras llegan como mucho a 12 meses: para un objetivo a 2 o 3 años tendrías que ir renovándolas, y el tipo de cada renovación no lo sabes hoy.",
+    "<strong>De 3 a 10 años:</strong> con prudencia y nunca todo. Mezcla.",
+    "<strong>Más de 10 años:</strong> la bolsa es razonable, precisamente porque tienes tiempo para atravesar las caídas sin vender.",
+    "Por eso el dinero se separa por objetivos y no se mezcla en un montón. El de la fianza del piso y el de dentro de veinte años no van al mismo sitio."
+  ],
+  r: "Primero la fecha, después el producto. Nunca al revés.",
+  q: { t: "Necesitas el dinero en 18 meses para una fianza. ¿Dónde va?", o: ["En cuenta remunerada, depósito o Letras", "En un fondo indexado global: 18 meses dan tiempo de sobra", "Mitad en bolsa y mitad en cuenta, para compensar"], c: 0, e: "Menos de tres años y bolsa no se mezclan. Una caída justo antes de la fecha te obliga a vender abajo, que es exactamente el riesgo que definimos en la lección 24." },
+  x: "Haz una tabla de dos columnas: objetivo y fecha. Al lado de cada uno escribe el tipo de producto que le corresponde según esta lección."
+},
+{
+  n: 27, b: 4, t: "Diversificar",
+  p: [
+    "Diversificar es repartir. Es la única forma conocida de reducir el riesgo sin sacrificar rentabilidad <em>esperada</em>, y no cuesta nada hacerlo.",
+    "La lógica es simple: si todo tu dinero está en una empresa y esa empresa se hunde, se hunde todo tu dinero. Si está repartido entre mil, ninguna puede arruinarte sola.",
+    "Con una precisión honesta: diversificar sí renuncia a algo. Renuncia a la posibilidad de haber acertado con la ganadora y forrarte con ella. Lo que no reduce es la rentabilidad que cabe esperar razonablemente. Cuando veas a alguien que se ha forrado con una sola acción, estás viendo al superviviente de un grupo enorme del que no te enseñan al resto.",
+    "Se diversifica en cuatro dimensiones: por <strong>empresas</strong>, por <strong>sectores</strong>, por <strong>países</strong> y por <strong>tipo de activo</strong>."
+  ],
+  r: "Diversificar no te dará la mejor historia. Te dará el mejor resultado esperado.",
+  q: { t: "¿A qué renuncias exactamente al diversificar?", o: ["A la rentabilidad esperada, que baja", "A la posibilidad de acertar con la ganadora y forrarte con ella", "A la liquidez: tardas más en recuperar el dinero"], c: 1, e: "La rentabilidad esperada no baja; lo que baja es la dispersión de resultados. Renuncias al premio gordo y, a cambio, a la ruina." },
+  x: "Piensa en el último caso de éxito inversor que hayas visto en redes. Pregúntate cuántas personas hicieron lo mismo y no salieron en ningún vídeo."
+},
+{
+  n: 28, b: 4, t: "El sesgo local",
+  p: [
+    "Hay una trampa muy española: como conoces las marcas del IBEX, invertir ahí <em>parece</em> más seguro. Es confundir familiaridad con seguridad.",
+    "Los números dicen otra cosa. El IBEX son 35 empresas, muy concentradas en bancos, energía y construcción, y la bolsa española pesa una fracción mínima de la bolsa mundial: en los índices globales, bastante menos del 1%. Poner el 100% de tu dinero ahí es apostar a un solo país y a unos pocos sectores, sin ninguna compensación a cambio.",
+    "Conocer el nombre de una empresa no te da ninguna información útil sobre si su acción va a subir."
+  ],
+  r: "Familiaridad no es seguridad. Que conozcas la marca no cambia el riesgo.",
+  q: { t: "¿Cuál es el problema de concentrar todo en el IBEX 35?", o: ["Que las empresas españolas están mal gestionadas", "Que el IBEX no reparte dividendos", "Que apuestas a un solo país y a pocos sectores sin recibir nada a cambio por ese riesgo extra"], c: 2, e: "El riesgo de concentrarte en un país no está compensado con más rentabilidad esperada. Es riesgo que asumes gratis, y encima por una razón emocional: te suenan los nombres." },
+  x: "Busca cuánto pesa España en el MSCI World. Compáralo con el porcentaje de tu dinero que pondrías ahí por intuición."
+},
+{
+  n: 29, b: 4, t: "Lo que un indexado global NO te diversifica",
+  p: [
+    "Esta lección existe para que no te lleves una sorpresa el día que caiga.",
+    "Un fondo indexado mundial es muchísimo mejor que apostar a un país, pero <strong>no está repartido a partes iguales</strong>. En el MSCI World, las diez mayores posiciones suman en torno a una cuarta parte del índice, y la mayoría son grandes tecnológicas estadounidenses. Estados Unidos pesa mucho más que cualquier otro país. Los pesos exactos se actualizan cada mes en la ficha del índice.",
+    "Dos consecuencias: cuando dices «estoy diversificado en 1.300 empresas», en la práctica una parte grande de tu resultado depende de un puñado de compañías del mismo país y sector. Y segundo, <strong>en las crisis de verdad las correlaciones se disparan y cae casi todo a la vez</strong>: la idea de que «cuando un sector baja otro sube» funciona en años normales y falla justo cuando más falta haría.",
+    "Nada de esto es razón para no usar un indexado global: sigue siendo la mejor herramienta disponible para un principiante. Es razón para saber qué tienes."
+  ],
+  r: "Diversificado no significa repartido a partes iguales. Mira los pesos reales de lo que compras.",
+  q: { t: "En el MSCI World, las diez mayores posiciones suman aproximadamente...", o: ["Un 2% del índice, así que da igual", "Una cuarta parte del índice, y son sobre todo tecnológicas estadounidenses", "La mitad del índice, repartida entre todos los países"], c: 1, e: "Un indexado global es lo mejor que tienes, pero no es un reparto equitativo entre 1.300 empresas. Conviene saberlo antes de una caída, no durante." },
+  x: "Abre la ficha del MSCI World y anota las cinco mayores posiciones y su peso. Repítelo dentro de un año y verás cómo cambia."
+},
+{
+  n: 30, b: 4, t: "El riesgo divisa",
+  p: [
+    "Un fondo indexado mundial invierte mayoritariamente en empresas que cotizan en dólares. Tú vives en euros. Entre esas dos cosas hay un tipo de cambio que se mueve.",
+    "Tu resultado tiene entonces dos motores, no uno: lo que hagan las empresas y lo que haga el euro frente al dólar. Puede pasar perfectamente que las empresas suban y tú ganes menos de lo esperado porque el dólar se ha debilitado, o al revés.",
+    "A muy largo plazo la divisa tiende a importar menos que el comportamiento de las empresas, y para una cartera de acciones global lo habitual es no cubrirla, porque la cobertura tiene un coste. Pero conviene saber que está ahí: es una de las razones por las que tu fondo no se mueve exactamente igual que el índice del que hablan las noticias."
+  ],
+  r: "Si inviertes en el mundo desde España, el tipo de cambio también invierte contigo.",
+  q: { t: "Las empresas del índice suben un 8% pero tu fondo sube menos. ¿Causa probable?", o: ["El fondo te ha cobrado un 8% de comisión", "El fondo ha vendido acciones sin avisarte", "El movimiento del tipo de cambio euro/dólar"], c: 2, e: "Tú mides en euros y buena parte del índice cotiza en dólares. La divisa es el segundo motor de tu resultado, para bien y para mal." },
+  x: "Mira la evolución del euro/dólar en el último año. Ese movimiento también está dentro de la rentabilidad de cualquier fondo global sin cubrir."
+},
+{
+  n: 31, b: 4, t: "El riesgo de una sola empresa",
+  p: [
+    "En junio de 2017 el Banco Popular, uno de los bancos históricos de España, fue intervenido por las autoridades de resolución europeas y vendido al Santander por un euro. Los accionistas, muchos de ellos clientes del propio banco y con esas acciones desde hacía décadas, <strong>perdieron el 100%</strong>. Los tribunales europeos confirmaron después que no tenían derecho a recuperar esa inversión.",
+    "No fue una caída del 30% que luego se recuperó. Fue un cero. Y ninguno de ellos creía estar asumiendo ese riesgo: era un banco grande, conocido, de toda la vida.",
+    "Esto es lo que distingue el riesgo de una acción individual del riesgo de un índice diversificado. Un índice puede caer mucho y recuperarse; una empresa concreta puede desaparecer y no volver."
+  ],
+  r: "Un índice puede caer. Una empresa puede desaparecer. No son el mismo riesgo.",
+  l: [{ label: "BOE — Resolución del Banco Popular (2017)", url: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2017-7580" }],
+  q: { t: "¿Qué diferencia el riesgo de una acción individual del de un índice?", o: ["Ninguna: los dos pueden caer un 100%", "El índice tiene más volatilidad que una acción suelta", "Un índice puede caer y recuperarse; una empresa puede desaparecer y no volver"], c: 2, e: "El caso del Popular no fue una caída: fue un cero definitivo, confirmado por los tribunales. Un índice diversificado no puede irse a cero salvo que desaparezcan todas sus empresas a la vez." },
+  x: "Busca «Banco Popular accionistas 2017» y lee un artículo. Es la lección más barata sobre concentración que vas a pagar."
+},
+{
+  n: 32, b: 5, t: "Asignación de activos",
+  p: [
+    "La decisión que más determina tu resultado no es qué fondo eliges, sino qué proporción pones en acciones y cuál en renta fija. Eso es la asignación de activos.",
+    "No hay un reparto correcto universal. Depende de tres cosas: cuántos años tienes por delante, cuánto puedes permitirte perder sin que te cambie la vida, y cuánto aguantas emocionalmente sin vender. Las tres cuentan, y la tolerancia emocional es la que más gente se salta al planificar.",
+    "Alguien de 22 años con horizonte de décadas y dinero que no necesita puede justificar un peso alto en acciones. Alguien que sabe que va a dormir mal, no. Y esa segunda persona no está haciendo nada mal: está eligiendo un plan que puede mantener."
+  ],
+  r: "El mejor reparto no es el que más renta sobre el papel. Es el que vas a poder mantener sin abandonarlo.",
+  q: { t: "¿Cuál de estos tres factores se salta más gente al decidir su reparto?", o: ["Cuánto aguanta emocionalmente sin vender", "Cuánto puede permitirse perder", "Los años que tiene por delante"], c: 0, e: "La tolerancia emocional es un dato tan real como el horizonte. Un plan agresivo que abandonas en la primera caída rinde peor que uno prudente que mantienes." },
+  x: "Escribe tu reparto objetivo (por ejemplo 80% acciones / 20% renta fija) y, debajo, la caída máxima que crees que aguantarías sin vender. Guárdalo."
+},
+{
+  n: 33, b: 5, t: "Aportaciones periódicas",
+  p: [
+    "Aportar la misma cantidad cada mes, pase lo que pase, tiene tres ventajas y ninguna requiere ser listo.",
+    "Primero, te quita de encima la decisión de «cuándo entrar», que nadie acierta de forma sistemática. Segundo, compras más participaciones cuando está barato y menos cuando está caro, automáticamente. Tercero, y más importante: convierte invertir en una costumbre en vez de en una decisión, y las costumbres sobreviven a los meses malos.",
+    "Se configura una vez (una transferencia automática el día que cobras) y se olvida. Apartar primero y gastar después funciona; invertir lo que sobre a final de mes no, porque a final de mes nunca sobra."
+  ],
+  r: "Aporta lo mismo cada mes, sin mirar el precio. La constancia gana a la puntería.",
+  q: { t: "¿Cuál es la mayor ventaja de aportar lo mismo cada mes?", o: ["Que garantiza comprar siempre en el mínimo", "Que convierte invertir en una costumbre automática que sobrevive a los meses malos", "Que reduce las comisiones del fondo"], c: 1, e: "Comprar más barato cuando baja es un efecto agradable, pero lo decisivo es que eliminas la decisión: no hay nada que acertar cada mes." },
+  x: "Programa hoy una transferencia automática para el día siguiente a cobrar, aunque sea de 20 €. Primero el hábito, después la cantidad."
+},
+{
+  n: 34, b: 5, t: "Rebalancear sin pagar impuestos",
+  p: [
+    "Si decidiste 70% acciones y 30% renta fija, y las acciones suben mucho, al cabo de un tiempo tendrás 80/20 sin haber hecho nada. Ahora tienes más riesgo del que elegiste. Rebalancear es devolver la cartera a su reparto original.",
+    "Cómo hacerlo <strong>sin coste fiscal</strong>, que es la parte que casi nadie explica. Uno: <strong>con las aportaciones nuevas</strong>, dirigiendo el dinero que vas metiendo a la parte que se ha quedado corta. Si aportas cada mes, esto suele bastar y no genera ningún hecho imponible. Dos: <strong>con traspasos entre fondos</strong>, que en España no tributan. Vender para recomprar sí tributa; traspasar no.",
+    "Y un apunte de sentido común: si estás empezando con aportaciones pequeñas y un solo fondo global, <strong>no necesitas rebalancear nada</strong>. Es una herramienta para carteras de varias piezas, no un ritual obligatorio."
+  ],
+  r: "Rebalancea con las aportaciones nuevas o con traspasos. Vender para recolocar es pagar impuestos por nada.",
+  q: { t: "Tu 70/30 se ha convertido en 80/20. ¿Cuál es la forma más barata de corregirlo?", o: ["Dirigir las próximas aportaciones a la renta fija, o traspasar entre fondos", "Vender acciones y comprar renta fija", "Dejarlo así: rebalancear nunca compensa"], c: 0, e: "Vender genera un hecho imponible. Las aportaciones nuevas y los traspasos no. Y si tienes un solo fondo global, no hay nada que rebalancear." },
+  x: "Si tienes más de un fondo, calcula tu reparto actual y compáralo con el objetivo que escribiste en la lección 32."
+},
+{
+  n: 35, b: 5, t: "Gestión pasiva y gestión activa",
+  p: [
+    "<strong>Gestión pasiva:</strong> el fondo replica un índice. No elige, compra todo lo que hay según su peso. Cuesta poco porque no hay nadie decidiendo.",
+    "<strong>Gestión activa:</strong> un equipo elige qué empresas cree que lo harán mejor. Cuesta bastante más, porque hay que pagar a ese equipo.",
+    "El resultado de esa comparación está muy estudiado y es consistente: la mayoría de fondos de gestión activa no supera a su índice de referencia una vez descontadas sus comisiones, y los que lo consiguen un año no suelen repetirlo de forma fiable. No es que los gestores sean malos: es que tienen que superar al mercado por un margen suficiente para cubrir su propio coste, año tras año.",
+    "Para alguien que empieza, la pasiva no es solo más barata: es más fácil de mantener, porque no hay que evaluar a nadie."
+  ],
+  r: "Salvo que tengas una razón muy sólida, indexado. Es la opción por defecto sensata.",
+  q: { t: "¿Por qué la mayoría de fondos activos no bate a su índice?", o: ["Porque deben superar al mercado por un margen suficiente para cubrir su propio coste, año tras año", "Porque los gestores tienen poca formación", "Porque la ley les prohíbe invertir en las mejores empresas"], c: 0, e: "No es un problema de talento sino de aritmética: el coste se resta todos los años y hay que ganarlo antes de empezar a sumar." },
+  x: "Pídele a tu banco el TER del fondo que te recomiende y compáralo con el de un indexado global. La diferencia es lo que tendría que batir cada año solo para empatar."
+},
+{
+  n: 36, b: 5, t: "Los costes que no aparecen en el anuncio",
+  p: [
+    "El TER no es lo único que pagas. Revisa la lista completa antes de elegir dónde invertir:",
+    "<strong>Gastos corrientes (TER)</strong> del propio fondo. <strong>Comisión de custodia:</strong> algunos bancos cobran por «guardarte» los valores. <strong>Comisión de compraventa:</strong> cada vez que compras o vendes (típica en ETFs y acciones, inexistente en muchos fondos). <strong>Cambio de divisa:</strong> si compras algo denominado en otra moneda. <strong>Impuestos:</strong> cada venta con ganancia tributa.",
+    "Todos se restan de tu rentabilidad y ninguno depende de que el mercado vaya bien. Buscar una entidad sin comisión de custodia y sin comisión de suscripción es una de las decisiones más rentables que vas a tomar, y se toma una sola vez."
+  ],
+  r: "Suma todos los costes, no solo el que sale en el anuncio.",
+  q: { t: "¿Qué tienen en común todos los costes de esta lección?", o: ["Que solo se cobran cuando ganas dinero", "Que son deducibles en la declaración de la renta", "Que se restan de tu rentabilidad pase lo que pase en el mercado"], c: 2, e: "La rentabilidad es incierta; los costes son ciertos. Por eso son la parte del resultado sobre la que más control real tienes." },
+  x: "Entra en la web de dos entidades y busca su tarifario. Anota comisión de custodia, de suscripción y de compraventa de cada una."
+},
+{
+  n: 37, b: 5, t: "Dónde se compran fondos indexados en España",
+  p: [
+    "Aquí hay que ser preciso, porque es donde más gente se equivoca al empezar.",
+    "<strong>Si quieres fondos indexados traspasables</strong> (los de la ventaja fiscal de la lección 19), necesitas una entidad española que los comercialice. Ejemplos de entidades autorizadas que lo hacen: MyInvestor, Openbank y Renta 4 (bancos), o Indexa Capital e inbestMe (agencias de valores). Unas te venden fondos sueltos para que montes tú la cartera; otras son <em>roboadvisors</em>, que te asignan una cartera según tu perfil y la mantienen por ti a cambio de una comisión adicional.",
+    "<strong>Importante:</strong> plataformas como DEGIRO o Revolut no comercializan fondos indexados traspasables españoles. Lo que ofrecen son ETFs. Son productos válidos, pero si compras ahí no tienes el traspaso sin peaje fiscal.",
+    "Y una advertencia explícita: <strong>evita las plataformas cuyo negocio principal son los CFDs, el apalancamiento o el «copy trading»</strong>, por muy fácil que sea abrirse cuenta.",
+    "<strong>Cómo comprobar que una entidad es legal:</strong> si es un banco, aparece en el registro de entidades del Banco de España; si es una sociedad o agencia de valores, en los registros de la CNMV. Si no está en ninguno de los dos, no hay conversación que valga."
+  ],
+  r: "Elige la entidad después de saber qué producto quieres, no al revés. Y compruébala en el registro que le corresponde.",
+  l: [{ label: "CNMV — entidades autorizadas", url: "https://www.cnmv.es/portal/inversor/entidades-autorizadas" }, { label: "Banco de España — registro de entidades", url: "https://www.bde.es" }],
+  q: { t: "Quieres fondos indexados traspasables. ¿Dónde NO los vas a encontrar?", o: ["En MyInvestor u Openbank", "En DEGIRO o Revolut, que ofrecen ETFs", "En Indexa Capital o inbestMe"], c: 1, e: "Esas plataformas ofrecen ETFs, que son productos válidos pero quedan fuera del traspaso sin peaje fiscal. Elegirlas por esa ventaja no tiene sentido." },
+  x: "Elige una entidad que te interese y búscala tú mismo en el registro del Banco de España o de la CNMV. Tarda dos minutos y es gratis."
+},
+{
+  n: 38, b: 5, t: "Cuánto hace falta para empezar",
+  p: [
+    "Menos de lo que crees. Algunas entidades españolas permiten empezar con importes muy pequeños y hacer aportaciones periódicas de pocos euros sin comisión por operación. Los <em>roboadvisors</em> suelen exigir bastante más, porque montan una cartera de varios fondos, y algunos aplican comisiones distintas por debajo de cierto saldo.",
+    "Esos mínimos cambian varias veces al año, así que míralos en la web de cada entidad el día que decidas, no en un artículo.",
+    "Pero la cifra importa mucho menos de lo que parece. Cincuenta euros al mes con veintitantos años, mantenidos, valen más que esperar a «tener dinero de verdad» para empezar. Lo que construyes el primer año no es un capital: es la costumbre."
+  ],
+  r: "La cantidad perfecta para empezar es la que puedes mantener todos los meses.",
+  q: { t: "¿Cuál es la cantidad correcta para empezar a invertir?", o: ["Al menos 1.000 €, para que compense", "La que puedas mantener todos los meses sin fallar", "Lo que te sobre a final de mes, sea lo que sea"], c: 1, e: "Lo que construyes el primer año no es capital, es el hábito. Y lo que sobra a final de mes nunca sobra: por eso se aparta al principio." },
+  x: "Decide tu cantidad mensual y comprueba en la web de tu entidad elegida cuál es su mínimo de aportación periódica hoy."
+},
+{
+  n: 39, b: 6, t: "Chiringuitos financieros",
+  p: [
+    "Un <strong>chiringuito financiero</strong> es una entidad que ofrece servicios de inversión sin estar autorizada. Es la vía por la que la gente pierde dinero de forma más rápida y más completa.",
+    "La buena noticia es que comprobarlo es gratis y tarda dos minutos, en los registros de la lección 37. La CNMV además publica advertencias sobre entidades no autorizadas.",
+    "<strong>Señales típicas</strong>, y las verás sobre todo por Instagram, TikTok y Telegram: te contactan ellos; prometen rentabilidades altas <em>y</em> seguras; presionan con urgencia («solo hoy», «quedan pocas plazas»); te piden instalar una app fuera de las tiendas oficiales o enviar dinero a una cuenta personal o en cripto; al principio te dejan retirar una cantidad pequeña para que te confíes; y no aparecen en ningún registro oficial.",
+    "<strong>Si has caído, por orden y rápido:</strong> 1) Avisa a tu banco inmediatamente: si la transferencia es reciente a veces se puede bloquear. 2) Denuncia en la Policía Nacional o la Guardia Civil, con capturas y números de cuenta. 3) Reclama ante la CNMV para que pueda advertir a otros. 4) Cuéntaselo a alguien de confianza cuanto antes: la vergüenza es lo que hace que la gente tarde días en reaccionar, y esos días deciden si el dinero se recupera.",
+    "Si tras una estafa te escribe alguien ofreciéndose a recuperar tu dinero, es casi siempre la segunda estafa, dirigida a la misma lista de víctimas."
+  ],
+  r: "Antes de dar un euro a nadie, búscalo en el registro oficial. Si no está, no hay conversación que valga.",
+  l: [{ label: "CNMV — guía sobre chiringuitos financieros", url: "http://www.cnmv.es/docportal/Publicaciones/Guias/chiringuitos.pdf" }],
+  q: { t: "Una plataforma te deja retirar 50 € sin problema el primer mes. ¿Qué significa?", o: ["Que puede ser parte del guion: dejar retirar poco al principio para que te confíes y metas más", "Que es de fiar: si pagan, funcionan", "Que está regulada por la CNMV"], c: 0, e: "La retirada pequeña inicial es una técnica documentada. La única comprobación que vale es el registro oficial." },
+  x: "Busca en cnmv.es la sección de advertencias sobre entidades no autorizadas y mira cuántos nombres hay. Es más largo de lo que imaginas."
+},
+{
+  n: 40, b: 6, t: "La seguridad de tu cuenta",
+  p: [
+    "Estadísticamente, es más probable que pierdas dinero por un fallo de seguridad que por elegir mal un fondo. Y esta lección se aplica desde el primer día, tengas o no inversiones.",
+    "<strong>Activa el doble factor (2FA)</strong> en tu banco, tu bróker y tu correo electrónico. El correo es la llave maestra: quien entra ahí puede resetear todo lo demás.",
+    "<strong>Nadie legítimo te va a pedir nunca tu contraseña, tu PIN ni un código SMS.</strong> Ni tu banco, ni la policía, ni el «servicio técnico».",
+    "<strong>El fraude del falso empleado del banco</strong> es el más común: te llaman, saben tu nombre, te dicen que hay un cargo sospechoso y te piden que confirmes un código o muevas el dinero a una «cuenta segura». Esa cuenta segura es la suya. Cuelga y llama tú al número de tu tarjeta.",
+    "<strong>El número de teléfono y el remitente de un SMS se pueden falsificar.</strong> Que el mensaje aparezca en el mismo hilo que los SMS reales de tu banco no prueba nada. No entres a tu banco desde enlaces, y usa contraseñas distintas para correo, banco y bróker."
+  ],
+  r: "Ningún código, ninguna contraseña, a nadie, nunca. Si tienen prisa, es una estafa.",
+  q: { t: "Recibes un SMS en el mismo hilo que los mensajes reales de tu banco. ¿Qué prueba?", o: ["Que es auténtico: el hilo no se puede falsificar", "Que el banco ha detectado un problema real en tu cuenta", "Nada: el remitente de un SMS se puede falsificar y el mensaje se agrupa en el hilo real"], c: 2, e: "El SMS spoofing coloca mensajes falsos en el hilo legítimo. Es justo lo que lo hace tan eficaz. Entra siempre por la app oficial, nunca por el enlace." },
+  x: "Activa hoy el 2FA en tu correo electrónico si no lo tienes. Es la cuenta desde la que se resetean todas las demás."
+},
+{
+  n: 41, b: 6, t: "Qué pasa si quiebra tu entidad",
+  p: [
+    "Conviene distinguir tres cosas que se confunden mucho.",
+    "<strong>Los fondos de inversión no son propiedad de la gestora.</strong> Son patrimonio separado de los partícipes, custodiado por una entidad depositaria distinta. Si la gestora quiebra, tus participaciones no entran en su concurso: se traspasan a otra gestora. Esta es la protección más importante y mucha gente no la conoce.",
+    "<strong>Para el dinero y los valores depositados hay dos fondos de garantía distintos, y cuál te cubre depende del tipo de entidad:</strong> los bancos (MyInvestor, Openbank, Renta 4…) están en el Fondo de Garantía de Depósitos, con un límite de 100.000 €; las sociedades y agencias de valores (Indexa, inbestMe…) están en el FOGAIN, también con 100.000 €.",
+    "<strong>Y ahora la parte donde la gente se lleva el disgusto: ninguno de los dos cubre las pérdidas de mercado.</strong> Si tu fondo baja un 40%, eso no lo cubre nadie, ni debe. Tampoco cubren la insolvencia del emisor en el que invertiste, ni operaciones hechas con entidades no autorizadas. Cubren que el intermediario falle y no pueda devolverte lo tuyo, no el resultado de tu inversión."
+  ],
+  r: "Estas garantías te protegen de que el intermediario falle, nunca de que el mercado baje.",
+  l: [{ label: "CNMV — guía rápida sobre el FOGAIN", url: "https://www.cnmv.es/DocPortal/Publicaciones/Fichas/GR14_FOGAIN.pdf" }],
+  q: { t: "Tu fondo indexado cae un 40%. ¿Te cubre el FGD o el FOGAIN?", o: ["Sí, hasta 100.000 €", "No: esas garantías cubren que el intermediario falle, no las pérdidas de mercado", "Solo si la entidad es un banco español"], c: 1, e: "Es la confusión que más disgustos da. La garantía existe por si el intermediario no puede devolverte lo tuyo; el resultado de la inversión es tuyo, para bien y para mal." },
+  x: "Entra en la web de tu entidad (o de la que te plantees) y busca en el pie de página a qué fondo de garantía pertenece."
+},
+{
+  n: 42, b: 6, t: "Promesas de rentabilidad: la alarma número uno",
+  p: [
+    "Si tuvieras que quedarte con una sola señal de todo el curso, es esta: <strong>rentabilidad alta y garantizada, juntas, no existen</strong>.",
+    "Y hay una forma de comprobarlo tú mismo sin fiarte de nadie: coge la regla del 72. Si alguien promete un 30% anual, eso implica doblar el dinero cada dos años y medio, sostenidamente. Aplícalo a diez años y verás que la cifra se vuelve absurda. Si eso funcionara, quien lo ofrece no estaría buscándote a ti por Instagram.",
+    "Cuanto más alta sea la rentabilidad prometida y más insistan en que es segura, mayor es la probabilidad de que sea una estafa. No es una correlación débil: es casi una definición."
+  ],
+  r: "Alta rentabilidad y garantía no van juntas. Cuando alguien las junta, está mintiendo.",
+  q: { t: "¿Cuál es la señal de alarma número uno?", o: ["Que junten rentabilidad alta y garantía en la misma frase", "Que la plataforma sea extranjera", "Que no permitan retirar dinero el primer mes"], c: 0, e: "Alta y garantizada son incompatibles: si algo rentase mucho sin riesgo, no necesitarían buscarte por redes para financiarlo." },
+  x: "Coge un anuncio de inversión que hayas visto y subraya las dos palabras clave. Si aparecen «rentabilidad alta» y «garantizado» juntas, ya tienes tu respuesta."
+},
+{
+  n: 43, b: 6, t: "Finfluencers, cursos y señales",
+  p: [
+    "En redes hay mucha gente joven enseñando gráficos y coches. Merece la pena entender de dónde sale su dinero, porque casi nunca sale de invertir.",
+    "Sale de vender cursos, de grupos de pago con «señales», de enlaces de afiliado que les pagan por cada persona que abre cuenta en una plataforma (frecuentemente, plataformas de CFDs) y de patrocinios. Su incentivo no es que tú ganes dinero: es que tú te registres o compres.",
+    "Cómo distinguir a quien aporta de quien vende: el que aporta explica riesgos, dice «no sé» y «esto puede salir mal», no promete cifras y no tiene prisa. El que vende enseña resultados sin enseñar el método, apela a que te estás perdiendo algo, y siempre tiene una oferta que caduca.",
+    "Desconfía especialmente de las capturas de pantalla de ganancias: son trivialmente falsificables, y en las cuentas de demo salen igual de bonitas que en las reales."
+  ],
+  r: "Pregúntate de dónde sale el dinero de quien te aconseja. Si sale de que te registres, no es un consejo.",
+  q: { t: "¿Cuál es la mejor forma de evaluar a un finfluencer?", o: ["Mirar sus capturas de ganancias", "Contar cuántos seguidores tiene", "Averiguar de dónde sale su dinero: cursos, afiliados, señales o patrocinios"], c: 2, e: "El incentivo lo explica casi todo. Las capturas se falsifican en un minuto y una cuenta de demo produce las mismas imágenes que una real." },
+  x: "Elige una cuenta de finanzas que sigas y busca sus enlaces de afiliado o su curso. Si los encuentras, ya sabes cuál es el producto."
+},
+{
+  n: 44, b: 6, t: "Cripto y cosas que no entiendes",
+  p: [
+    "Este curso no te va a decir que las criptomonedas sean una estafa; hay tecnología real detrás. Lo que sí te va a decir es por qué no encajan en lo que estás construyendo aquí.",
+    "Una acción representa una empresa que vende cosas y gana dinero: puedes leer sus cuentas y estimar cuánto vale. Una criptomoneda no genera beneficios; su precio depende únicamente de lo que otro esté dispuesto a pagar después. Eso no la hace ilegítima, pero la convierte en algo distinto, con caídas del 70-80% que han ocurrido varias veces en pocos años.",
+    "Añade que el sector concentra buena parte de las estafas dirigidas a gente joven, y que la mayoría de «oportunidades» que te llegarán por Telegram con nombres de monedas que no conoces son directamente fraude.",
+    "En España, las plataformas que ofrecen servicios con criptoactivos necesitan estar autorizadas y figurar en los registros oficiales. Que aparezca no significa que el producto sea seguro (la regulación vigila al intermediario, no protege del precio), pero que <strong>no</strong> aparezca sí significa que estás completamente fuera de cualquier protección.",
+    "La versión honesta: si algún día quieres exponerte a esto, que sea con colchón hecho, sin deudas, con una cartera ya montada, con dinero cuya pérdida total no te cambie nada, y entendiendo lo que compras."
+  ],
+  r: "No inviertas en nada cuyo mecanismo no sepas explicar en voz alta a otra persona.",
+  q: { t: "¿Cuál es la diferencia estructural entre una acción y una criptomoneda?", o: ["La acción representa una empresa que genera beneficios; la cripto no genera nada y su precio depende solo de lo que otro pague después", "La acción está garantizada por el Estado y la cripto no", "No hay diferencia: las dos suben y bajan igual"], c: 0, e: "No es un juicio moral sobre la tecnología. Es que una tiene un negocio detrás que puedes analizar y la otra no, y eso cambia por completo cómo se valora." },
+  x: "Coge cualquier activo que te tiente y explícaselo en voz alta a otra persona en un minuto. Si no puedes, ya tienes la respuesta."
+},
+{
+  n: 45, b: 6, t: "Trading: por qué la mayoría pierde",
+  p: [
+    "<strong>Invertir</strong> es comprar participaciones de negocios y mantenerlas años. <strong>Trading</strong> es comprar y vender constantemente intentando adivinar movimientos de precio a corto plazo.",
+    "Los datos del trading minorista son contundentes: la CNMV señalaba en 2022 que en torno al <strong>75% de los inversores minoristas pierde dinero</strong> operando con CFDs. Puedes comprobarlo hoy tú mismo, porque cada bróker de CFDs está obligado a publicar en su propia web el porcentaje de sus clientes que pierde dinero. Míralo antes de registrarte en ninguno: está en letra pequeña.",
+    "Las razones son estructurales, no de habilidad: cada operación paga costes, el corto plazo es esencialmente impredecible, y al otro lado hay instituciones con más información, más velocidad y más medios que tú.",
+    "<strong>Y una parte que casi nunca se dice.</strong> Estas aplicaciones están diseñadas con los mismos mecanismos que las de juego online: recompensa variable, notificaciones, colores, confeti al ganar, la sensación de que la próxima operación lo arregla. Señales de alarma: operar para recuperar lo perdido; ocultar a tu familia o amigos cuánto has metido; mirar la app compulsivamente; meter dinero que estaba destinado a otra cosa.",
+    "Si alguna te suena, no es falta de disciplina: es el mecanismo funcionando como fue diseñado. Habla con alguien de confianza, y si notas que se te ha ido de las manos, existen recursos de ayuda por adicciones comportamentales igual que para el juego."
+  ],
+  r: "Si una plataforma de inversión te resulta divertida de usar, pregúntate por qué está diseñada así.",
+  l: [{ label: "ESMA — medidas sobre CFDs y opciones binarias", url: "https://www.esma.europa.eu/sites/default/files/library/esma71-98-128_press_release_product_intervention_es.pdf" }],
+  q: { t: "¿Dónde puedes comprobar hoy el porcentaje de clientes que pierde dinero en un bróker de CFDs?", o: ["No es público: solo lo conoce el regulador", "Hay que pedirlo por escrito a la CNMV", "En la web del propio bróker, que está obligado a publicarlo"], c: 2, e: "Está en letra pequeña en su propia página, normalmente en el pie. Suele rondar el 75%, y lo publican porque la normativa les obliga." },
+  x: "Entra en la web de cualquier bróker de CFDs que hayas visto anunciado y busca esa cifra en el pie de página. Léela antes de plantearte nada."
+},
+{
+  n: 46, b: 7, t: "FOMO",
+  p: [
+    "<em>Fear Of Missing Out</em>: el miedo a quedarte fuera de algo que todos parecen estar aprovechando. Ves que algo subió mucho, todo el mundo habla de ello, y aparece la sensación urgente de entrar ya.",
+    "El problema es de secuencia. Cuando algo llega a tu <em>feed</em> con tanta fuerza, ya ha subido: estás comprando caro. Y cuando baja y el ambiente se vuelve pesimista, aparece la urgencia contraria de salir: vendes barato. Comprar caro y vender barato de forma sistemática es exactamente lo contrario de lo que hay que hacer, y no lo hace la gente tonta: lo hace la gente con prisa.",
+    "El antídoto no es adivinar mejor. Es tener un plan decidido de antemano (cuánto aporto, a qué, cada cuánto) para que la respuesta ante cualquier revuelo sea «esto no estaba en el plan»."
+  ],
+  r: "La urgencia es un síntoma, no una oportunidad. Ninguna decisión buena de inversión caduca hoy.",
+  q: { t: "¿Cuál es el antídoto contra el FOMO?", o: ["Tener un plan decidido de antemano, para poder decir «esto no estaba en el plan»", "Aprender a detectar antes las tendencias", "Dejar de mirar las redes durante un año"], c: 0, e: "No se trata de adivinar mejor, sino de haber decidido en frío qué haces, para que el revuelo no tenga nada que decidir." },
+  x: "Escribe tu plan en tres líneas: cuánto aporto, a qué, cada cuánto. Guárdalo donde puedas releerlo el día que aparezca la urgencia."
+},
+{
+  n: 47, b: 7, t: "El miedo en una caída, y qué hacer con él",
+  p: [
+    "Cae el mercado un 30%. Ves el número de tu cuenta bajar. Aparece la voz que dice: vende ahora, antes de que baje más.",
+    "Primero, con precisión y sin el consuelo habitual: la pérdida es real desde que el precio cae, no desde que vendes. Lo que decides al vender no es «materializar» la pérdida (esa ya está ahí) sino renunciar a participar de una eventual recuperación, si llega. Y como vimos en la lección 25, que llegue es probable a plazos largos, pero no está garantizado.",
+    "Ahora la parte que casi nadie dice bien. <strong>Si una caída del 30% te quita el sueño, eso no es un defecto tuyo ni una falta de carácter. Es información.</strong> Tu miedo te está diciendo, con bastante fiabilidad, que la cartera que tienes no encaja contigo. La respuesta correcta no es aguantarte para no sentirte débil: es ajustar la asignación a un reparto que puedas sostener, aunque rente menos sobre el papel.",
+    "<strong>Pero cuándo ajustar importa tanto como ajustar.</strong> Si ya estás dentro de la caída: 1) No toques nada de golpe. 2) Apunta lo que estás sintiendo y a qué cifra concreta te ha pasado: es un dato valiosísimo sobre ti. 3) Haz el ajuste de forma gradual, dirigiendo las aportaciones nuevas a la parte más tranquila de la cartera, en vez de vender la otra. 4) Haz la revisión de fondo cuando el mercado y tú estéis calmados.",
+    "Un plan prudente que mantienes veinte años gana a un plan agresivo que abandonas en el peor mes."
+  ],
+  r: "El miedo no es un fallo de carácter: es un dato sobre tu cartera. Escúchalo, pero ajusta con calma, no en mitad del susto.",
+  q: { t: "El mercado cae un 30% y no duermes. ¿Qué haces?", o: ["Vender todo y volver a entrar cuando se calme", "Aguantarte: el miedo es una debilidad que hay que ignorar", "Anotar lo que sientes, no tocar nada de golpe y ajustar gradualmente con las aportaciones nuevas"], c: 2, e: "El miedo es información sobre tu cartera, no un defecto. Pero rehacerla en el punto más bajo es vender barato con otro nombre: el ajuste se hace gradual y en frío." },
+  x: "Escribe hoy, en calma, qué harás exactamente si tu cartera cae un 30%. Fírmalo con la fecha. Es una carta a tu yo asustado."
+},
+{
+  n: 48, b: 7, t: "Mirar la cartera demasiado",
+  p: [
+    "Cuanto más a menudo miras, más veces ves números rojos, aunque la tendencia de fondo sea buena. Es pura estadística: en plazos cortos el ruido domina a la señal. Y cada vez que ves rojo aumenta la probabilidad de que hagas algo, y ese algo casi siempre empeora el resultado.",
+    "Una frecuencia sensata en fase de acumulación: mirar cada pocos meses y revisar el plan una vez al año. Nada más. Las aportaciones ya están automatizadas y no hay ninguna decisión que tomar el resto del tiempo.",
+    "Las plataformas están diseñadas para lo contrario: notificaciones, gráficos en tiempo real, colores. Ese diseño no busca que ganes dinero, sino que uses la app."
+  ],
+  r: "Menos consultas, mejores resultados. No es pereza: es método.",
+  q: { t: "¿Por qué mirar la cartera a diario empeora el resultado?", o: ["Porque las plataformas cobran por cada consulta", "Porque en plazos cortos domina el ruido, ves más rojo y aumenta la probabilidad de que hagas algo", "Porque el valor liquidativo solo se actualiza una vez al mes"], c: 1, e: "Cada consulta es una oportunidad de tomar una decisión que no tocaba. Con las aportaciones automatizadas, no hay nada que decidir entre revisiones." },
+  x: "Desactiva las notificaciones de precios de cualquier app financiera que tengas. Pon un recordatorio anual para revisar el plan."
+},
+{
+  n: 49, b: 8, t: "Qué se lleva Hacienda",
+  p: [
+    "Las ganancias de tus inversiones tributan en la <strong>base del ahorro</strong> del IRPF. Los tipos vigentes en 2026 van del 19% (hasta 6.000 €) al 30% (más de 300.000 €), pasando por el 21% (6.000-50.000 €), el 23% (50.000-200.000 €) y el 27% (200.000-300.000 €).",
+    "<strong>Los tramos no se aplican a cada operación por separado.</strong> Se aplican al total del año: todas tus ganancias patrimoniales, más los dividendos, más los intereses (incluidos los de las Letras), se suman en un solo montón. Si vendes dos veces con 5.000 € de ganancia cada una, no son dos veces el 19%: son 10.000 € de base, con 6.000 € al 19% y 4.000 € al 21%.",
+    "<strong>Es progresivo por tramos</strong>, así que solo la parte que supera cada umbral tributa al tipo siguiente. Empezando con aportaciones pequeñas vas a estar en el primer tramo durante muchos años: el número que te importa en la práctica es el 19%.",
+    "Cuatro cosas más: <strong>un fondo no tributa mientras no reembolses</strong>, y los traspasos entre fondos tampoco. <strong>Al reembolsar un fondo español te retienen el 19% de la ganancia</strong> a cuenta de la declaración. <strong>Se venden primero las participaciones más antiguas (regla FIFO)</strong>, así que un reembolso parcial pequeño puede generar más ganancia fiscal de la esperada: es la sorpresa clásica del primer reembolso. Y <strong>las pérdidas se pueden compensar con ganancias</strong>, con ciertos límites y durante los cuatro ejercicios siguientes.",
+    "Los tipos cambian con las leyes de presupuestos: comprueba la tabla en la Agencia Tributaria antes de hacer cuentas serias."
+  ],
+  r: "Menos movimientos, menos peajes. La fiscalidad española premia al que se queda quieto.",
+  l: [{ label: "Agencia Tributaria — sede electrónica", url: "https://sede.agenciatributaria.gob.es" }],
+  q: { t: "Vendes dos veces en el mismo año, con 5.000 € de ganancia cada vez. ¿Cómo tributa?", o: ["Dos veces al 19%, porque cada venta va por separado", "10.000 € enteros al 21%", "10.000 € de base: 6.000 € al 19% y 4.000 € al 21%"], c: 2, e: "Los tramos se aplican al total del año, no operación por operación, y solo la parte que supera cada umbral pasa al tipo siguiente." },
+  x: "Busca «regla FIFO fondos de inversión» y entiende por qué un reembolso parcial pequeño puede generar más ganancia fiscal de la que esperas."
+},
+{
+  n: 50, b: 8, t: "La edad: qué puedes hacer y qué no",
+  p: [
+    "Seamos precisos, porque circula bastante información engañosa.",
+    "<strong>Un menor de edad no puede contratar productos de inversión por su cuenta.</strong> No es cuestión de que «los padres te den permiso»: legalmente un menor no tiene capacidad de obrar para firmar ese tipo de contratos. Lo que existe es que los padres o tutores abran y gestionen una cuenta a nombre del menor, actuando como representantes legales. Varias entidades españolas ofrecen cuentas de este tipo. Y la mayoría de brókers online exige 18 años sin más.",
+    "<strong>De quién es ese dinero.</strong> Si la cuenta está a nombre del menor, el dinero es legalmente del menor. Los padres lo administran, pero no es suyo. Si está a nombre del padre o de la madre, el dinero es de ellos, con todo lo que eso implica el día que haya un desacuerdo. Conviene que quede claro entre todos desde el principio.",
+    "<strong>Las cautelas legales.</strong> Precisamente porque el dinero es del menor, la ley lo protege: para vender valores de un menor los padres necesitan en principio autorización judicial. Hay excepciones: no hace falta si el menor ha cumplido 16 años y da su consentimiento en documento público, ni cuando el importe se reinvierte en bienes o valores seguros, que es lo que ocurre en un traspaso entre fondos.",
+    "<strong>Si ya tienes 18:</strong> nada de esto te aplica y puedes ejecutar el plan completo hoy mismo. Si aún no, lo que sí puedes hacer no es poco: aprender todo esto, montar tu presupuesto, construir el colchón, quedarte sin deudas, decidir qué cartera tendrás y coger la costumbre de apartar dinero cada mes."
+  ],
+  r: "Antes de los 18 se aprende y se ahorra; con 18 se ejecuta. La preparación no es una espera perdida.",
+  q: { t: "Si una cuenta de inversión está a nombre de un menor, ¿de quién es el dinero?", o: ["Del menor: los padres solo lo administran", "De los padres, que son quienes la abrieron", "De los dos a partes iguales hasta que cumpla 18"], c: 0, e: "Es legalmente del menor, y por eso la ley pone cautelas a la venta de esos valores. Conviene dejarlo claro entre todos desde el principio." },
+  x: "Si tienes 18 o más: abre el proceso de alta en la entidad que elegiste en la lección 37. Si aún no: escribe el plan completo que ejecutarás el día que los cumplas."
+}
+];
+/* ══════════ Paletas — Falkor Design System ══════════ */
+const PALETTES = {
+  forest:{label:"Forest",
+    light:{bg:"#E5FCC2",surface:"#FFFFFF",surfaceAlt:"#F2FBE3",text:"#594F4F",textSoft:"#547980",accent:"#45ADA8",accentSoft:"#9DE0AD",danger:"#C0564F",border:"#9DE0AD"},
+    dark:{bg:"#3E3737",surface:"#594F4F",surfaceAlt:"#4A4242",text:"#E5FCC2",textSoft:"#9DE0AD",accent:"#45ADA8",accentSoft:"#547980",danger:"#E08A84",border:"#547980"}},
+  sunset:{label:"Sunset",
+    light:{bg:"#F0EEE6",surface:"#FFFFFF",surfaceAlt:"#FAF9F5",text:"#3D3929",textSoft:"#87867F",accent:"#D97757",accentSoft:"#E8C4B0",danger:"#B3564D",border:"#E0DCD1"},
+    dark:{bg:"#262624",surface:"#30302E",surfaceAlt:"#3A3937",text:"#F0EEE6",textSoft:"#B8B5AA",accent:"#D97757",accentSoft:"#6B4A3D",danger:"#E08A84",border:"#4A4844"}},
+  ocean:{label:"Ocean",
+    light:{bg:"#EAF6F6",surface:"#FFFFFF",surfaceAlt:"#DDEFEF",text:"#2E4A52",textSoft:"#547980",accent:"#00B4C5",accentSoft:"#8FD9E0",danger:"#C0564F",border:"#8FD9E0"},
+    dark:{bg:"#22333A",surface:"#2E4A52",surfaceAlt:"#28414A",text:"#EAF6F6",textSoft:"#8FD9E0",accent:"#00B4C5",accentSoft:"#3A5A64",danger:"#E08A84",border:"#3A5A64"}},
+  okabeito:{label:"Okabe-Ito",
+    light:{bg:"#F0E442",surface:"#FFFFFF",surfaceAlt:"#FBF7D0",text:"#0072B2",textSoft:"#3E7CA6",accent:"#D55E00",accentSoft:"#E69F00",danger:"#D55E00",border:"#E69F00"},
+    dark:{bg:"#000000",surface:"#141414",surfaceAlt:"#1F1F1F",text:"#F0E442",textSoft:"#56B4E9",accent:"#CC79A7",accentSoft:"#0072B2",danger:"#D55E00",border:"#009E73"}},
+  peony:{label:"Peony",
+    light:{bg:"#FBEAF2",surface:"#FFFFFF",surfaceAlt:"#FDF0E9",text:"#256351",textSoft:"#56806E",accent:"#D35290",accentSoft:"#FCDB85",danger:"#C0564F",border:"#E7BFD4"},
+    dark:{bg:"#1C4A3D",surface:"#256351",surfaceAlt:"#2C5A49",text:"#FCDB85",textSoft:"#7EB880",accent:"#D35290",accentSoft:"#9A479D",danger:"#F79164",border:"#3E7361"}},
+  artisan:{label:"Artisan",
+    light:{bg:"#F3E0D7",surface:"#FFFFFF",surfaceAlt:"#F8EDE6",text:"#5C3A28",textSoft:"#AE7144",accent:"#C44979",accentSoft:"#8FBFA9",danger:"#B3564D",border:"#D6AD7A"},
+    dark:{bg:"#3A2A20",surface:"#4A3529",surfaceAlt:"#55402F",text:"#F3E0D7",textSoft:"#D6AD7A",accent:"#C44979",accentSoft:"#038B59",danger:"#E08A84",border:"#6B503C"}},
+  garden:{label:"Garden",
+    light:{bg:"#FFF4E3",surface:"#FFFFFF",surfaceAlt:"#FDEBD7",text:"#7A1F3D",textSoft:"#8D3277",accent:"#E15505",accentSoft:"#FFA82C",danger:"#950320",border:"#F2C89A"},
+    dark:{bg:"#2A0E1C",surface:"#3C152A",surfaceAlt:"#471A32",text:"#FFE9C7",textSoft:"#FFA82C",accent:"#F94063",accentSoft:"#8D3277",danger:"#FF8A7A",border:"#5A2440"}},
+  watermelon:{label:"Watermelon",
+    light:{bg:"#F1F7DF",surface:"#FFFFFF",surfaceAlt:"#E6F2EF",text:"#4A5606",textSoft:"#3B9890",accent:"#D33243",accentSoft:"#A0D8CD",danger:"#B02231",border:"#A9BF53"},
+    dark:{bg:"#14322F",surface:"#24504C",surfaceAlt:"#2C5F5A",text:"#A0D8CD",textSoft:"#A9BF53",accent:"#E07C8E",accentSoft:"#3B9890",danger:"#FF8A7A",border:"#2F6560"}},
+  neon:{label:"Neon",
+    light:{bg:"#EAF9FA",surface:"#FFFFFF",surfaceAlt:"#DFF6F7",text:"#021740",textSoft:"#0596A6",accent:"#9430BF",accentSoft:"#05F2F2",danger:"#C0564F",border:"#B5E9EC"},
+    dark:{bg:"#021740",surface:"#0A2150",surfaceAlt:"#10295E",text:"#05F2F2",textSoft:"#6FD4DE",accent:"#F2A007",accentSoft:"#9430BF",danger:"#FF6B6B",border:"#1C3A78"}},
+  meadow:{label:"Meadow",
+    light:{bg:"#F7F3E3",surface:"#FFFFFF",surfaceAlt:"#F1EEDB",text:"#5E5C2D",textSoft:"#999A57",accent:"#FC9C51",accentSoft:"#FEC67C",danger:"#B3564D",border:"#D9D6B4"},
+    dark:{bg:"#34331B",surface:"#454425",surfaceAlt:"#50502C",text:"#F4EDD3",textSoft:"#C9C98F",accent:"#FC9C51",accentSoft:"#A16A84",danger:"#E08A84",border:"#5E5C2D"}},
+  crimson:{label:"Crimson",
+    light:{bg:"#F5EFEA",surface:"#FFFFFF",surfaceAlt:"#F0E6DF",text:"#241A1A",textSoft:"#6E5A55",accent:"#8A0303",accentSoft:"#D9B8B0",danger:"#D96C2F",border:"#DCCDC5"},
+    dark:{bg:"#1A0D0D",surface:"#2E1616",surfaceAlt:"#3A1D1D",text:"#EFE3DC",textSoft:"#C4A79E",accent:"#C42B2B",accentSoft:"#5C2323",danger:"#D96C2F",border:"#4A2626"}},
+  retro:{label:"Retro",
+    light:{bg:"#F2E8D5",surface:"#FBF6EA",surfaceAlt:"#EDE0C8",text:"#4A3527",textSoft:"#8A7358",accent:"#C8501B",accentSoft:"#E3B23C",danger:"#A63A22",border:"#D9C7A5"},
+    dark:{bg:"#3B2A21",surface:"#4C382C",surfaceAlt:"#584234",text:"#F2E8D5",textSoft:"#D9BC8C",accent:"#E3B23C",accentSoft:"#7A8B3D",danger:"#E07A52",border:"#6B5240"}},
+  office:{label:"Office",
+    light:{bg:"#F7F8FA",surface:"#FFFFFF",surfaceAlt:"#F0F2F5",text:"#1F2937",textSoft:"#6B7280",accent:"#2563EB",accentSoft:"#BFDBFE",danger:"#DC2626",border:"#E2E6EB"},
+    dark:{bg:"#0F172A",surface:"#1E293B",surfaceAlt:"#273449",text:"#F1F5F9",textSoft:"#94A3B8",accent:"#3B82F6",accentSoft:"#1E40AF",danger:"#F87171",border:"#334155"}},
+  harbor:{label:"Harbor",
+    light:{bg:"#EFF3F6",surface:"#FFFFFF",surfaceAlt:"#E3EAF0",text:"#16232E",textSoft:"#55697A",accent:"#0F6E8C",accentSoft:"#C7E1EA",danger:"#B3372C",border:"#D6DFE6"},
+    dark:{bg:"#0D1519",surface:"#152026",surfaceAlt:"#1D2A32",text:"#E7EEF2",textSoft:"#93A7B4",accent:"#48B3D0",accentSoft:"#17414F",danger:"#EE7B6E",border:"#24333C"}},
+  arcade:{label:"Arcade",
+    light:{bg:"#F3EFFF",surface:"#FFFFFF",surfaceAlt:"#E9E1FF",text:"#241A47",textSoft:"#625288",accent:"#6D28D9",accentSoft:"#FFD84D",danger:"#E03131",border:"#DED3F7"},
+    dark:{bg:"#150F2B",surface:"#1F1740",surfaceAlt:"#29204F",text:"#EFE9FF",textSoft:"#A99BD6",accent:"#B794FF",accentSoft:"#5A4A0A",danger:"#FF7070",border:"#352A63"}},
+  sorbet:{label:"Sorbet",
+    light:{bg:"#FFF1F4",surface:"#FFFFFF",surfaceAlt:"#FFE4EA",text:"#3E2430",textSoft:"#8A6070",accent:"#0E7F76",accentSoft:"#FFC9D6",danger:"#D62B4E",border:"#F7D2DC"},
+    dark:{bg:"#1F1119",surface:"#2C1922",surfaceAlt:"#38202B",text:"#FFE8EE",textSoft:"#D79EB0",accent:"#3FCFC0",accentSoft:"#6B2740",danger:"#FF6B87",border:"#432532"}}
+};
+const PALETTE_ORDER = ["forest","sunset","ocean","okabeito","peony","artisan","garden","watermelon","neon","meadow","crimson","retro","office","harbor","arcade","sorbet"];
 
-      // NIVEL 3 — Un paso más allá
-      { icon: '🏦', title: 'Cuentas con ventajas fiscales', text: 'En muchos países existen cuentas o productos de inversión pensados para el ahorro a largo plazo, por ejemplo de cara a la jubilación, que pagan menos impuestos que una inversión normal. Todavía te queda tiempo por delante para aprender bien sobre esto, pero merece la pena saber desde ya que existen.' },
-      { icon: '🧾', title: 'Cuando ganas dinero invirtiendo, hay impuestos', text: 'Si vendes una inversión y has ganado dinero con ella, normalmente tendrás que pagar impuestos sobre esa ganancia, no sobre todo el dinero, solo sobre lo que realmente has ganado. Las reglas cambian según el país, pero es importante saber que ese impuesto existe y tenerlo en cuenta desde el principio.' },
-      { icon: '📉', title: 'Usar las pérdidas a tu favor', text: 'Cuando una inversión baja de precio y decides venderla con pérdida, en algunos países puedes usar esa pérdida para pagar menos impuestos sobre otras ganancias que hayas tenido ese mismo año. Es una estrategia bastante avanzada, pero interesante de conocer de cara al futuro.' },
-      { icon: '🧭', title: 'Plan fijo frente a ajustes puntuales', text: 'Seguir un plan fijo a largo plazo, llamado asignación estratégica, significa mantener siempre la misma mezcla de inversiones pase lo que pase en el mercado. Hacer ajustes puntuales según el momento, llamado asignación táctica, es mucho más complicado y arriesgado, incluso para inversores con experiencia.' },
-      { icon: '🎯', title: 'Bajar el riesgo según te acercas a tu meta', text: 'Si estás ahorrando para algo con una fecha concreta, como comprarte un coche a los 20 años, tiene sentido ir reduciendo poco a poco el riesgo de tu inversión a medida que se acerca esa fecha. Así proteges lo que ya has ganado, en lugar de arriesgarlo justo cuando más lo necesitas.' },
-      { icon: '🏛️', title: 'Los bonos también suben y bajan de precio', text: 'Aunque parezcan "seguros", el precio de los bonos también cambia: cuando los bancos suben los tipos de interés, el precio de los bonos que ya existían suele bajar. A esta sensibilidad se le llama "duración", y es clave para entender bien la renta fija.', link: { label: 'Más info ↗', url: 'https://es.wikipedia.org/wiki/Renta_fija' } },
-      { icon: '🔗', title: 'Cómo se mueven las inversiones entre sí', text: 'La correlación mide si dos inversiones suelen subir y bajar a la vez, o si se mueven de forma bastante independiente entre ellas. Combinar activos que no se comportan igual ayuda a que tu cartera sea más estable en conjunto, aunque cada inversión por separado sea arriesgada por su cuenta.' },
-      { icon: '🛡️', title: 'Opciones: herramientas avanzadas, mucho cuidado', text: 'Las opciones son contratos financieros complejos que a veces se usan para protegerse de caídas del mercado, pero también pueden usarse para especular y perder mucho dinero muy rápido. No son un buen punto de partida para nadie: son terreno para inversores con mucha experiencia acumulada.', link: { label: 'Más info ↗', url: 'https://es.wikipedia.org/wiki/Opción_(finanzas)' } },
-      { icon: '🚀', title: 'Invertir en empresas que aún no cotizan en bolsa', text: 'El capital privado y el capital de riesgo consisten en invertir dinero directamente en empresas jóvenes que todavía no venden sus acciones al público en general. Puede haber grandes ganancias si la empresa triunfa, pero también es mucho más difícil recuperar tu dinero si algo sale mal.' },
-      { icon: '🌊', title: 'La economía se mueve en ciclos', text: 'La economía pasa por distintas fases: momentos de crecimiento, llamados expansión, y momentos de freno o retroceso, llamados contracción. Distintos tipos de inversiones se comportan mejor o peor según en qué fase del ciclo económico nos encontremos en cada momento.', link: { label: 'Más info ↗', url: 'https://es.wikipedia.org/wiki/Ciclo_económico' } },
-      { icon: '📈', title: 'La inflación: tu dinero vale menos cada año', text: 'La inflación es la subida general de los precios con el paso del tiempo: lo que hoy cuesta 10 euros, dentro de unos años probablemente costará algo más. Dejar el dinero parado sin invertir hace que pierda poder de compra poco a poco; muchas inversiones, en cambio, tienden a crecer por encima de la inflación.', link: { label: 'Más info ↗', url: 'https://es.wikipedia.org/wiki/Inflación' } },
-      { icon: '🏦', title: 'Los bancos centrales mueven los mercados', text: 'Instituciones como la Reserva Federal en Estados Unidos o el Banco Central Europeo deciden si suben o bajan los tipos de interés. Estas decisiones afectan a casi todo: préstamos, hipotecas, precios de acciones y bonos. Por eso, cuando hablan en público, los mercados financieros suelen reaccionar enseguida.' },
-      { icon: '🧠', title: 'Vender por pánico suele ser el peor error', text: 'El estudio de las finanzas conductuales demuestra que muchas personas venden justo cuando el mercado ha caído mucho, por puro miedo, y así convierten una bajada temporal en una pérdida real y definitiva. Mantener la calma y seguir tu plan casi siempre da mejores resultados que reaccionar por impulso.', link: { label: 'Más info ↗', url: 'https://es.wikipedia.org/wiki/Economía_conductual' } },
-      { icon: '📜', title: 'Piensa también en el futuro lejano', text: 'Aunque suene muy adelantado, algún día tendrás que pensar en cómo repartir lo que hayas construido: testamentos, beneficiarios, herencias. No necesitas preocuparte por esto ahora mismo, pero saber que existe te ayudará a entender por qué tanta gente habla tanto de ello más adelante en la vida.' },
-      { icon: '🌱', title: 'Invertir según tus valores', text: 'Algunos inversores eligen evitar empresas que dañan el medio ambiente, o prefieren apoyar a las que tratan bien a sus trabajadores. A esto se le llama inversión ESG, por ambiental, social y de buen gobierno. Es una forma de alinear tu dinero con lo que de verdad te importa a ti.' },
-      { icon: '🏆', title: 'Esto es una maratón, no un sprint', text: 'Invertir no es algo que haces una vez y ya está: es un hábito que mantienes durante toda la vida, revisando y ajustando de vez en cuando según cambian tus circunstancias. Si has llegado hasta aquí, ya sabes mucho más de lo que sabía la mayoría de la gente cuando empezó. Sigue aprendiendo, sé paciente, y el tiempo hará el resto.' }
-    ];
+/* ══════════ Estado ══════════ */
+const KEY = "invertir-sin-humo-v2";
+const OLDKEY = "invertir-sin-humo-v1";
+const DEFAULTS = { done:{}, answers:{}, retos:{}, palette:"forest", mode:"auto", last:0 };
+let S = Object.assign({}, DEFAULTS);
 
-    const sourcesCard = {
-      icon: '📖',
-      title: 'Fuentes fiables para seguir aprendiendo',
-      text: 'Estas lecciones son solo el punto de partida. Estas fuentes son oficiales, gratuitas y respetadas en el mundo de las finanzas, sin promesas de dinero fácil:',
-      links: [
-        { label: 'Finanzas Para Todos ↗', url: 'https://www.finanzasparatodos.es/' },
-        { label: 'CNMV (regulador español) ↗', url: 'https://www.cnmv.es/' },
-        { label: 'Investor.gov (SEC, EE.UU.) ↗', url: 'https://www.investor.gov/' },
-        { label: 'Khan Academy: Economía ↗', url: 'https://es.khanacademy.org/economics-finance-domain' },
-        { label: 'Bogleheads.org ↗', url: 'https://www.bogleheads.org/' }
-      ]
-    };
-
-    let currentIndex = -1;
-    const totalSteps = lessons.length + 1; // +1 = pantalla de fuentes al final
-    const btn = document.getElementById('btn');
-    const icon = document.getElementById('icon');
-    const title = document.getElementById('title');
-    const text = document.getElementById('text');
-    const linksEl = document.getElementById('links');
-    const counter = document.getElementById('counter');
-
-    function renderLinks(linkOrLinks) {
-      linksEl.innerHTML = '';
-      const arr = Array.isArray(linkOrLinks) ? linkOrLinks : (linkOrLinks ? [linkOrLinks] : []);
-      arr.forEach((l) => {
-        const a = document.createElement('a');
-        a.className = 'lesson-link';
-        a.href = l.url;
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-        a.textContent = l.label;
-        a.addEventListener('click', (e) => {
-          const opened = window.open(l.url, '_blank', 'noopener,noreferrer');
-          if (!opened) {
-            e.preventDefault();
-            window.location.href = l.url;
-          }
-        });
-        linksEl.appendChild(a);
-      });
+function load(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(raw){ S = Object.assign({}, DEFAULTS, JSON.parse(raw)); return; }
+    // Migración desde v1: el orden de las opciones cambió, así que se conservan
+    // lecciones, retos y ajustes, pero se descartan las respuestas guardadas.
+    const old = localStorage.getItem(OLDKEY);
+    if(old){
+      const o = JSON.parse(old);
+      S = Object.assign({}, DEFAULTS, o, { answers:{} });
+      localStorage.setItem(KEY, JSON.stringify(S));
+      localStorage.removeItem(OLDKEY);
     }
+  }catch(e){ /* almacenamiento no disponible: seguimos en memoria */ }
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
 
-    function showNext() {
-      currentIndex = (currentIndex + 1) % totalSteps;
+/* ══════════ Tema ══════════ */
+let systemDark = false;
+try{ systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches; }catch(e){}
+try{
+  window.matchMedia("(prefers-color-scheme: dark)")
+    .addEventListener("change", e => { systemDark = e.matches; applyTheme(); });
+}catch(e){}
 
-      if (currentIndex < lessons.length) {
-        const lesson = lessons[currentIndex];
-        icon.textContent = lesson.icon;
-        title.textContent = lesson.title;
-        text.textContent = lesson.text;
-        renderLinks(lesson.link);
-        counter.textContent = `Lección ${currentIndex + 1} de ${lessons.length}`;
-      } else {
-        icon.textContent = sourcesCard.icon;
-        title.textContent = sourcesCard.title;
-        text.textContent = sourcesCard.text;
-        renderLinks(sourcesCard.links);
-        counter.textContent = 'Fuentes fiables';
-      }
-    }
+function hostTheme(){
+  const t = document.documentElement.getAttribute("data-theme");
+  return (t === "dark" || t === "light") ? t : null;
+}
+function isDark(){
+  if(S.mode === "dark") return true;
+  if(S.mode === "light") return false;
+  const h = hostTheme();
+  return h ? h === "dark" : systemDark;
+}
+function applyTheme(){
+  const p = PALETTES[S.palette] || PALETTES.forest;
+  const dark = isDark();
+  const t = dark ? p.dark : p.light;
+  const root = document.documentElement;
+  for(const k in t) root.style.setProperty("--" + k, t[k]);
+  root.style.setProperty("--ok", dark ? "#8FD9A8" : "#2F7D5B");
+  roleColors().forEach((c,i) => root.style.setProperty("--role" + (i+1), c));
+  root.style.colorScheme = dark ? "dark" : "light";
+  if(document.getElementById("chart") && document.getElementById("c0")) computeCompound();
+}
+function tok(name){ return getComputedStyle(document.documentElement).getPropertyValue("--" + name).trim(); }
 
-    btn.addEventListener('click', showNext);
-    btn.addEventListener('touchend', (e) => {
-      e.preventDefault();
-      showNext();
+/* ══════════ Color: tonos por bloque, derivados de la paleta ══════════
+   La lección, el test y el reto son tres formas distintas de trabajar,
+   así que cada una lleva su tono. No se inventan colores: se toma el
+   accent de la paleta activa y se gira el tono en OKLCH manteniendo
+   luminosidad y croma, de modo que los tres armonizan en cualquiera de
+   las 16 paletas. Después se ajusta la luminosidad de cada uno hasta
+   que contrasta lo suficiente con la superficie sobre la que se pinta. */
+
+const cbrt = Math.cbrt;
+function hex2rgb(h){ const n = parseInt(h.slice(1), 16); return [(n>>16&255)/255, (n>>8&255)/255, (n&255)/255]; }
+function rgb2hex(r){ return "#" + r.map(v => Math.round(Math.min(1, Math.max(0, v))*255).toString(16).padStart(2,"0")).join(""); }
+const toLin = c => c <= .04045 ? c/12.92 : Math.pow((c+.055)/1.055, 2.4);
+const toSrgb = c => c <= .0031308 ? c*12.92 : 1.055*Math.pow(c, 1/2.4) - .055;
+
+function hex2oklch(hex){
+  const [R,G,B] = hex2rgb(hex).map(toLin);
+  const l = cbrt(.4122214708*R + .5363325363*G + .0514459929*B);
+  const m = cbrt(.2119034982*R + .6806995451*G + .1073969566*B);
+  const s = cbrt(.0883024619*R + .2817188376*G + .6299787005*B);
+  const L = .2104542553*l + .7936177850*m - .0040720468*s;
+  const a = 1.9779984951*l - 2.4285922050*m + .4505937099*s;
+  const b = .0259040371*l + .7827717662*m - .8086757660*s;
+  return { L, C: Math.hypot(a,b), h: Math.atan2(b,a) };
+}
+function oklch2hex({L,C,h}){
+  const a = C*Math.cos(h), b = C*Math.sin(h);
+  const l = Math.pow(L + .3963377774*a + .2158037573*b, 3);
+  const m = Math.pow(L - .1055613458*a - .0638541728*b, 3);
+  const s = Math.pow(L - .0894841775*a - 1.2914855480*b, 3);
+  return rgb2hex([
+    toSrgb( 4.0767416621*l - 3.3077115913*m + .2309699292*s),
+    toSrgb(-1.2684380046*l + 2.6097574011*m - .3413193965*s),
+    toSrgb(-.0041960863*l - .7034186147*m + 1.7076147010*s)
+  ]);
+}
+function relLum(hex){
+  const [r,g,b] = hex2rgb(hex).map(toLin);
+  return .2126*r + .7152*g + .0722*b;
+}
+function contrast(a, b){
+  const x = relLum(a), y = relLum(b);
+  return (Math.max(x,y) + .05) / (Math.min(x,y) + .05);
+}
+/* Acerca el color al negro o al blanco hasta alcanzar el contraste pedido. */
+function snapContrast(hex, bg, target){
+  let c = hex2oklch(hex);
+  const up = relLum(bg) < .5;           // fondo oscuro → aclarar
+  for(let i = 0; i < 60 && contrast(oklch2hex(c), bg) < target; i++){
+    c = { L: Math.min(.97, Math.max(.06, c.L + (up ? .015 : -.015))), C: c.C, h: c.h };
+  }
+  return oklch2hex(c);
+}
+/* Tres tonos: el propio accent y dos giros de tono, tipo tríada. */
+function roleColors(){
+  const p = PALETTES[S.palette] || PALETTES.forest;
+  const t = isDark() ? p.dark : p.light;
+  const base = hex2oklch(t.accent);
+  const C = Math.max(base.C, .085);      // suelo de croma: evita tres grises
+  const TURN = Math.PI * 2;
+  return [0, .35, .63]
+    .map(k => oklch2hex({ L: base.L, C, h: base.h + k*TURN }))
+    .map(hex => snapContrast(hex, t.surface, 4.5));
+}
+
+/* Iconos de sección: identidad no basada solo en el color. */
+const ICO = {
+  leer: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.4c2.9-1.1 5.4-1.1 8 0v13.2c-2.6-1.1-5.1-1.1-8 0z"/><path d="M21 5.4c-2.9-1.1-5.4-1.1-8 0v13.2c2.6-1.1 5.1-1.1 8 0z"/></svg>',
+  test: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="4.6" cy="6.5" r="1.7"/><circle cx="4.6" cy="12" r="1.7"/><circle cx="4.6" cy="17.5" r="1.7"/><path d="M9.6 6.5h10M9.6 12h10M9.6 17.5h6"/></svg>',
+  reto: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 21V3.6"/><path d="M5.2 4.6h12.4l-2.3 3.9 2.3 3.9H5.2z"/></svg>'
+};
+
+/* ══════════ Utilidades ══════════ */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const eur = n => n.toLocaleString("es-ES",{maximumFractionDigits:0}) + " €";
+const byN = n => LESSONS.find(l => l.n === n);
+const doneCount = () => Object.keys(S.done).filter(k => S.done[k]).length;
+const blockLessons = b => LESSONS.filter(l => l.b === b);
+const nextPending = () =>
+  (S.last && !S.done[S.last]) ? S.last : (LESSONS.find(l => !S.done[l.n]) || LESSONS[0]).n;
+
+/* Pestaña activa por vista. La lección y el cierre viven dentro del Índice. */
+const TAB_OF = { home:"home", index:"index", lesson:"index", closing:"index", tools:"tools", settings:"settings" };
+let view = { name:"home", n:0 };
+let openBlocks = new Set();
+
+/* ══════════ Router ══════════ */
+function go(name, n){
+  view = { name, n: n || 0 };
+  if(name === "lesson"){ S.last = n; save(); openBlocks.add(byN(n).b); }
+  render();
+  window.scrollTo({ top:0, behavior:"auto" });
+}
+
+function render(){
+  const pane = $("pane");
+  const html = {
+    home: homeHTML, index: indexHTML, lesson: () => lessonHTML(byN(view.n)),
+    tools: toolsHTML, settings: settingsHTML, closing: closingHTML
+  }[view.name];
+  pane.innerHTML = html();
+
+  if(view.name === "index")    wireIndex();
+  if(view.name === "lesson")   wireLesson();
+  if(view.name === "tools")    wireTools();
+  if(view.name === "settings") wireSettings();
+  if(view.name === "closing")  wireClosing();
+  syncChrome();
+}
+
+function syncChrome(){
+  const d = doneCount();
+  $("pnum").textContent = d + "/50";
+  $("pfill").style.width = (d / 50 * 100) + "%";
+  const active = TAB_OF[view.name];
+  document.querySelectorAll("#tabs button").forEach(b =>
+    b.setAttribute("aria-selected", String(b.dataset.tab === active)));
+}
+
+/* ══════════ Inicio ══════════ */
+function homeHTML(){
+  const d = doneCount();
+  const retos = Object.keys(S.retos).filter(k => S.retos[k]).length;
+  return `
+  <section>
+    <p class="eyebrow">50 lecciones exprés · España · 2026</p>
+    <h2 class="h1">Aprender a invertir sin que nadie te venda nada</h2>
+    <p class="lead">Lecciones cortas, un test y un reto real en cada una. Sin promesas de rentabilidad, sin plataformas patrocinadas y sin cifras que caduquen: cuando un dato cambia cada mes, aquí aprendes dónde mirarlo.</p>
+    <div class="ctarow">
+      <button class="btn pri" data-goto="${nextPending()}">${d ? "Seguir por la lección " + nextPending() : "Empezar por la lección 1"}</button>
+      <button class="btn" data-tabjump="index">Ver el índice</button>
+    </div>
+    <div class="pillars">
+      <div class="pillar"><div class="k">Progreso</div><div class="v">${d}/50</div><p>lecciones completadas</p></div>
+      <div class="pillar"><div class="k">Retos</div><div class="v">${retos}</div><p>ejercicios prácticos hechos</p></div>
+      <div class="pillar"><div class="k">Tiempo</div><div class="v">~4 min</div><p>por lección, test incluido</p></div>
+    </div>
+    <div class="card">
+      <h3>Cómo funciona</h3>
+      <p style="margin:8px 0 0;font-size:15.5px;line-height:1.55">Cada lección tiene tres partes: la explicación, un test de una pregunta que te dice por qué la respuesta es la que es, y un reto para hacer fuera de la app. Acertar el test marca la lección como hecha. Tu progreso se guarda solo en este navegador.</p>
+    </div>
+    <div class="ctarow" style="margin-top:22px">
+      <button class="btn" data-goclosing="1">Ver el resumen en cinco líneas</button>
+    </div>
+    <div class="disclaimer">
+      <strong>Esto es material educativo.</strong> No es asesoramiento financiero, no vende ningún producto y no tiene relación comercial con ninguna de las entidades que se nombran. Invertir tiene riesgo y puedes perder dinero. Los porcentajes que aparecen en los ejemplos son supuestos para ilustrar un mecanismo, nunca predicciones. Comprueba tipos, comisiones e impuestos en las fuentes oficiales antes de decidir nada.
+    </div>
+  </section>`;
+}
+
+/* ══════════ Índice ══════════ */
+function indexHTML(){
+  return `
+  <section>
+    <p class="eyebrow">Índice</p>
+    <h2 class="h1">Las 50 lecciones, en ocho bloques</h2>
+    <p class="lead" style="font-size:17px">Toca un bloque para desplegar sus lecciones. El punto verde marca las que ya has completado.</p>
+    <div class="blocks">
+      ${BLOCKS.map(b => {
+        const ls = blockLessons(b.id);
+        const n = ls.filter(l => S.done[l.n]).length;
+        const open = openBlocks.has(b.id);
+        return `<div class="block">
+          <button class="bhead" data-block="${b.id}" aria-expanded="${open}">
+            <span class="idx">0${b.id}</span>
+            <span class="body">
+              <strong>${esc(b.name)}</strong>
+              <span>${esc(b.sub)}</span>
+              <span class="bar"><i style="width:${Math.round(n/ls.length*100)}%"></i></span>
+            </span>
+            <span class="cnt">${n}/${ls.length}</span>
+            <svg class="caret" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+          <ul class="llist${open ? "" : " hide"}" data-list="${b.id}">
+            ${ls.map(l => `<li><button class="llink${S.done[l.n] ? " done" : ""}" data-goto="${l.n}">
+              <span class="dot"></span><span class="num">${l.n}</span><span>${esc(l.t)}</span>
+            </button></li>`).join("")}
+          </ul>
+        </div>`;
+      }).join("")}
+    </div>
+    <div class="ctarow">
+      <button class="btn" data-goclosing="1">Ver el cierre del curso</button>
+    </div>
+  </section>`;
+}
+
+function wireIndex(){
+  document.querySelectorAll(".bhead").forEach(h => h.addEventListener("click", () => {
+    const id = Number(h.dataset.block);
+    const list = document.querySelector('[data-list="' + id + '"]');
+    const open = list.classList.toggle("hide") === false;
+    h.setAttribute("aria-expanded", String(open));
+    if(open) openBlocks.add(id); else openBlocks.delete(id);
+  }));
+}
+
+/* ══════════ Lección ══════════ */
+function lessonHTML(l){
+  const b = BLOCKS.find(x => x.id === l.b);
+  const answered = S.answers[l.n] !== undefined;
+  const prev = l.n > 1 ? l.n - 1 : null;
+  const nextN = l.n < 50 ? l.n + 1 : null;
+  return `
+  <article>
+    <div class="backrow"><button class="btn ghost sm" data-tabjump="index">← Índice</button></div>
+    <header class="lhead">
+      <div class="crumb">
+        <span class="chip">Bloque ${l.b} · ${esc(b.name)}</span>
+        <span class="lnum">Lección ${l.n} de 50</span>
+      </div>
+      <h2>${esc(l.t)}</h2>
+    </header>
+    <p class="slabel r1">${ICO.leer} La lección</p>
+    <div class="prose">${l.p.map(x => "<p>" + x + "</p>").join("")}</div>
+    <div class="regla"><span class="k">La regla</span><p>${esc(l.r)}</p></div>
+    ${l.l ? `<div class="links">${l.l.map(x => `<a href="${x.url}" target="_blank" rel="noopener noreferrer">↗ <span>${esc(x.label)}</span></a>`).join("")}</div>` : ""}
+
+    <div class="card r2">
+      <h3>${ICO.test} Compruébalo</h3>
+      <p class="qtext">${esc(l.q.t)}</p>
+      <div class="opts" id="opts">
+        ${l.q.o.map((o,i) => `<button class="opt" data-i="${i}"><span class="mk">${"ABC"[i]}</span><span>${esc(o)}</span></button>`).join("")}
+      </div>
+      <div class="feedback hide" id="fb"><b>Por qué</b>${esc(l.q.e)}</div>
+    </div>
+
+    <div class="card r3">
+      <h3>${ICO.reto} Tu reto</h3>
+      <div class="reto">
+        <button class="checkbtn" id="retoBtn" aria-pressed="${!!S.retos[l.n]}" aria-label="Marcar el reto como hecho">
+          <svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg>
+        </button>
+        <p>${esc(l.x)}</p>
+      </div>
+    </div>
+
+    <div class="donebar">
+      ${prev ? `<button class="btn" data-goto="${prev}">← ${prev}</button>` : `<button class="btn" disabled>←</button>`}
+      <button class="btn ${S.done[l.n] ? "" : "pri"}" id="doneBtn">${S.done[l.n] ? "✓ Completada" : "Marcar como completada"}</button>
+      <span class="spacer"></span>
+      ${nextN ? `<button class="btn" data-goto="${nextN}">Siguiente → ${nextN}</button>` : `<button class="btn pri" data-goclosing="1">Ver el cierre →</button>`}
+    </div>
+    <p class="navstate" style="margin-top:12px">${answered ? "Respondida" : "Sin responder"} · ${S.retos[l.n] ? "reto hecho" : "reto pendiente"}</p>
+  </article>`;
+}
+
+function wireLesson(){
+  const l = byN(view.n);
+  const opts = $("opts"), fb = $("fb");
+
+  function reveal(chosen){
+    [...opts.children].forEach((btn,i) => {
+      btn.disabled = true;
+      const mk = btn.querySelector(".mk");
+      if(i === l.q.c){ btn.classList.add("good"); mk.textContent = "✓"; }
+      else if(i === chosen){ btn.classList.add("bad"); mk.textContent = "✗"; }
+      else btn.classList.add("dim");
     });
-  </script>
+    fb.classList.remove("hide");
+  }
+  if(S.answers[l.n] !== undefined) reveal(S.answers[l.n]);
+
+  opts.addEventListener("click", e => {
+    const btn = e.target.closest(".opt");
+    if(!btn || btn.disabled) return;
+    const i = Number(btn.dataset.i);
+    S.answers[l.n] = i; save();
+    reveal(i);
+    if(i === l.q.c && !S.done[l.n]) markDone(true);
+  });
+
+  $("retoBtn").addEventListener("click", e => {
+    const b = e.currentTarget;
+    const on = b.getAttribute("aria-pressed") !== "true";
+    b.setAttribute("aria-pressed", String(on));
+    S.retos[l.n] = on; save();
+  });
+
+  $("doneBtn").addEventListener("click", () => markDone(!S.done[l.n]));
+
+  function markDone(v){
+    S.done[l.n] = v; save();
+    const b = $("doneBtn");
+    b.textContent = v ? "✓ Completada" : "Marcar como completada";
+    b.classList.toggle("pri", !v);
+    syncChrome();
+  }
+}
+
+/* ══════════ Calculadoras ══════════ */
+function toolsHTML(){
+  return `
+  <section>
+    <p class="eyebrow">Calculadoras</p>
+    <h2 class="h1">Tres cuentas que conviene saber hacer</h2>
+    <p class="lead" style="font-size:17px">Cambia los números y mira qué pasa. Todo lo que aparece aquí es un <strong>supuesto</strong> para entender el mecanismo, nunca una predicción de lo que va a rentar tu dinero (lección 14).</p>
+
+    <div class="tool r1">
+      <h3>Interés compuesto</h3>
+      <p class="hint">Aportando cada mes, con las ganancias reinvirtiéndose dentro. Lecciones 11 y 13.</p>
+      <div class="fields">
+        <div class="field"><label for="c0">Inicial (€)</label><input id="c0" type="number" min="0" step="50" value="0"></div>
+        <div class="field"><label for="cm">Al mes (€)</label><input id="cm" type="number" min="0" step="10" value="50"></div>
+        <div class="field"><label for="cr">Supuesto anual (%)</label><input id="cr" type="number" min="0" max="30" step="0.5" value="7"></div>
+        <div class="field"><label for="cy">Años</label><input id="cy" type="number" min="1" max="60" step="1" value="30"></div>
+      </div>
+      <div class="out">
+        <div class="outbox"><div class="k">Aportado por ti</div><div class="v" id="oAp">—</div></div>
+        <div class="outbox hi"><div class="k">Intereses</div><div class="v" id="oIn">—</div></div>
+        <div class="outbox"><div class="k">Total</div><div class="v" id="oTo">—</div></div>
+      </div>
+      <div style="position:relative">
+        <canvas id="chart" aria-label="Evolución del capital aportado y de los intereses año a año"></canvas>
+        <div id="tip" style="position:absolute;pointer-events:none;display:none;background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:7px 10px;font-family:var(--mono);font-size:11.5px;line-height:1.5;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.14)"></div>
+      </div>
+      <p class="hint" style="margin:10px 0 0" id="chartLegend"></p>
+    </div>
+
+    <div class="tool r2">
+      <h3>Regla del 72</h3>
+      <p class="hint">Cuánto tarda el dinero en doblarse, y el detector de promesas absurdas. Lecciones 12 y 42.</p>
+      <div class="fields">
+        <div class="field"><label for="r72">Rentabilidad anual (%)</label><input id="r72" type="number" min="0.5" max="100" step="0.5" value="7"></div>
+      </div>
+      <div class="out">
+        <div class="outbox hi"><div class="k">Tarda en doblarse</div><div class="v" id="oDob">—</div></div>
+        <div class="outbox"><div class="k">1.000 € en 20 años</div><div class="v" id="oMil">—</div></div>
+      </div>
+      <p class="hint" id="r72note" style="margin:12px 0 0"></p>
+    </div>
+
+    <div class="tool r3">
+      <h3>Qué se come la inflación</h3>
+      <p class="hint">Lo que compran hoy unos euros guardados quietos. Lecciones 9 y 10.</p>
+      <div class="fields">
+        <div class="field"><label for="i0">Importe (€)</label><input id="i0" type="number" min="0" step="100" value="1000"></div>
+        <div class="field"><label for="ii">Inflación anual (%)</label><input id="ii" type="number" min="0" max="20" step="0.1" value="3"></div>
+        <div class="field"><label for="iy">Años</label><input id="iy" type="number" min="1" max="50" step="1" value="10"></div>
+      </div>
+      <div class="out">
+        <div class="outbox"><div class="k">Sigues teniendo</div><div class="v" id="oSig">—</div></div>
+        <div class="outbox hi"><div class="k">Pero compran</div><div class="v" id="oCom">—</div></div>
+      </div>
+      <p class="hint" style="margin:12px 0 0">Compara siempre con el IPC real, publicado cada mes en <a href="https://www.ine.es" target="_blank" rel="noopener noreferrer">ine.es</a>.</p>
+    </div>
+  </section>`;
+}
+
+let chartData = [];
+
+function computeCompound(){
+  const p0 = Math.max(0, Number($("c0").value) || 0);
+  const pm = Math.max(0, Number($("cm").value) || 0);
+  const r  = Math.max(0, Number($("cr").value) || 0) / 100;
+  const y  = Math.min(60, Math.max(1, Math.round(Number($("cy").value) || 1)));
+  const rm = Math.pow(1 + r, 1/12) - 1;
+  chartData = [{ y:0, ap:p0, to:p0 }];
+  let bal = p0;
+  for(let m = 1; m <= y * 12; m++){
+    bal = bal * (1 + rm) + pm;
+    if(m % 12 === 0) chartData.push({ y:m/12, ap:p0 + pm*m, to:bal });
+  }
+  const last = chartData[chartData.length - 1];
+  $("oAp").textContent = eur(last.ap);
+  $("oIn").textContent = eur(Math.max(0, last.to - last.ap));
+  $("oTo").textContent = eur(last.to);
+  const la = isDark() ? .46 : .30;
+  $("chartLegend").innerHTML =
+    '<span style="display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--accent);vertical-align:-1px;margin-right:6px"></span>Intereses generados' +
+    '<span style="display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--accent);opacity:' + la + ';vertical-align:-1px;margin:0 6px 0 18px"></span>Dinero aportado por ti';
+  drawChart();
+}
+
+function drawChart(){
+  const cv = $("chart");
+  if(!cv || !chartData.length) return;
+  const dpr = window.devicePixelRatio || 1;
+  const w = cv.clientWidth, h = 150;
+  cv.width = w * dpr; cv.height = h * dpr;
+  const g = cv.getContext("2d");
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.clearRect(0, 0, w, h);
+
+  const padT = 10, padB = 20;
+  const maxV = Math.max(1, chartData[chartData.length - 1].to);
+  const X = i => (i / Math.max(1, chartData.length - 1)) * w;
+  const Y = v => h - padB - (v / maxV) * (h - padT - padB);
+  const accent = tok("accent") || "#45ADA8";
+  const surface = tok("surface") || "#fff";
+
+  g.strokeStyle = tok("border") || "#ccc"; g.lineWidth = 1;
+  g.beginPath(); g.moveTo(0, h - padB + .5); g.lineTo(w, h - padB + .5); g.stroke();
+
+  const area = (key, alpha) => {
+    g.globalAlpha = alpha;
+    g.beginPath(); g.moveTo(X(0), h - padB);
+    chartData.forEach((d,i) => g.lineTo(X(i), Y(d[key])));
+    g.lineTo(X(chartData.length - 1), h - padB); g.closePath();
+    g.fillStyle = accent; g.fill(); g.globalAlpha = 1;
+  };
+  area("to", 1);
+  area("ap", isDark() ? .46 : .30);
+  g.lineWidth = 2; g.strokeStyle = surface;
+  g.beginPath(); chartData.forEach((d,i) => i ? g.lineTo(X(i), Y(d.ap)) : g.moveTo(X(i), Y(d.ap))); g.stroke();
+
+  g.fillStyle = tok("textSoft") || "#888";
+  g.font = '11px "JetBrains Mono", monospace'; g.textBaseline = "top";
+  g.textAlign = "left";  g.fillText("año 0", 2, h - 15);
+  g.textAlign = "right"; g.fillText("año " + chartData[chartData.length - 1].y, w - 2, h - 15);
+  cv._X = X;
+}
+
+function wireTools(){
+  ["c0","cm","cr","cy"].forEach(id => $(id).addEventListener("input", computeCompound));
+  computeCompound();
+  window.addEventListener("resize", drawChart);
+
+  const cv = $("chart"), tip = $("tip");
+  cv.addEventListener("mousemove", e => {
+    if(!chartData.length || !cv._X) return;
+    const rect = cv.getBoundingClientRect();
+    const i = Math.max(0, Math.min(chartData.length - 1,
+      Math.round((e.clientX - rect.left) / rect.width * (chartData.length - 1))));
+    const d = chartData[i];
+    drawChart();
+    const g = cv.getContext("2d");
+    g.strokeStyle = tok("textSoft"); g.lineWidth = 1; g.setLineDash([3,3]);
+    g.beginPath(); g.moveTo(cv._X(i), 6); g.lineTo(cv._X(i), 130); g.stroke(); g.setLineDash([]);
+    tip.style.display = "block";
+    tip.innerHTML = "Año " + d.y + "<br>Aportado " + eur(d.ap) +
+      "<br>Intereses " + eur(Math.max(0, d.to - d.ap)) + "<br><b>Total " + eur(d.to) + "</b>";
+    tip.style.left = Math.min(Math.max(0, cv._X(i) - tip.offsetWidth/2), rect.width - tip.offsetWidth) + "px";
+    tip.style.top = "6px";
+  });
+  cv.addEventListener("mouseleave", () => { tip.style.display = "none"; drawChart(); });
+
+  const calc72 = () => {
+    const r = Math.max(.1, Number($("r72").value) || .1);
+    $("oDob").textContent = (72 / r).toFixed(1).replace(".", ",") + " años";
+    $("oMil").textContent = eur(1000 * Math.pow(1 + r/100, 20));
+    $("r72note").textContent = r >= 15
+      ? "Una rentabilidad así, sostenida y sin riesgo, no existe. Si alguien te la ofrece, la regla del 72 ya te ha dado la respuesta (lección 42)."
+      : "La regla funciona razonablemente bien entre el 4% y el 10%. Fuera de ese rango es solo orientativa.";
+  };
+  $("r72").addEventListener("input", calc72); calc72();
+
+  const calcInf = () => {
+    const v = Math.max(0, Number($("i0").value) || 0);
+    const inf = Math.max(0, Number($("ii").value) || 0) / 100;
+    const y = Math.max(1, Math.round(Number($("iy").value) || 1));
+    $("oSig").textContent = eur(v);
+    $("oCom").textContent = eur(v / Math.pow(1 + inf, y));
+  };
+  ["i0","ii","iy"].forEach(id => $(id).addEventListener("input", calcInf));
+  calcInf();
+}
+
+/* ══════════ Ajustes ══════════ */
+function settingsHTML(){
+  const d = doneCount();
+  const retos = Object.keys(S.retos).filter(k => S.retos[k]).length;
+  return `
+  <section>
+    <p class="eyebrow">Ajustes</p>
+    <h2 class="h1">Cómo se ve y qué recuerda</h2>
+
+    <div class="card">
+      <h3>Tema</h3>
+      <p class="hint" style="margin:8px 0 14px;font-size:14.5px;color:var(--textSoft)">Auto sigue el ajuste de tu sistema y cambia solo.</p>
+      <div class="modes" id="modes">
+        <button data-mode="light" aria-pressed="false">Claro</button>
+        <button data-mode="dark" aria-pressed="false">Oscuro</button>
+        <button data-mode="auto" aria-pressed="false">Auto</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Paleta</h3>
+      <p class="hint" style="margin:8px 0 14px;font-size:14.5px;color:var(--textSoft)">Trece combinaciones, cada una con su versión clara y oscura.</p>
+      <div class="pals" id="pals"></div>
+    </div>
+
+    <div class="card">
+      <h3>Tu progreso</h3>
+      <p style="margin:10px 0 16px;font-size:15.5px;line-height:1.55">Llevas <strong>${d} de 50</strong> lecciones y <strong>${retos}</strong> retos hechos. Todo se guarda solo en este navegador: no viaja a ningún servidor y no se sincroniza entre dispositivos.</p>
+      <div class="rowend">
+        <p>Reiniciar borra las lecciones completadas, las respuestas y los retos. No se puede deshacer.</p>
+        <button class="btn warn sm" id="btnReset">Reiniciar progreso</button>
+      </div>
+    </div>
+  </section>`;
+}
+
+function wireSettings(){
+  const pals = $("pals");
+  pals.innerHTML = PALETTE_ORDER.map(id => {
+    const t = PALETTES[id].light;
+    return `<button class="pal" data-pal="${id}" aria-pressed="false">
+      <span class="sw"><i style="background:${t.accent}"></i><i style="background:${t.accentSoft}"></i><i style="background:${t.bg}"></i></span>
+      ${esc(PALETTES[id].label)}
+    </button>`;
+  }).join("");
+  const sync = () => {
+    document.querySelectorAll("[data-mode]").forEach(b =>
+      b.setAttribute("aria-pressed", String(b.dataset.mode === S.mode)));
+    document.querySelectorAll("[data-pal]").forEach(b =>
+      b.setAttribute("aria-pressed", String(b.dataset.pal === S.palette)));
+  };
+  sync();
+  pals.addEventListener("click", e => {
+    const b = e.target.closest(".pal"); if(!b) return;
+    S.palette = b.dataset.pal; save(); applyTheme(); sync();
+  });
+  $("modes").addEventListener("click", e => {
+    const b = e.target.closest("[data-mode]"); if(!b) return;
+    S.mode = b.dataset.mode; save(); applyTheme(); sync();
+  });
+  $("btnReset").addEventListener("click", () => {
+    if(!window.confirm("¿Seguro que quieres borrar todo tu progreso?")) return;
+    S.done = {}; S.answers = {}; S.retos = {}; S.last = 0; save();
+    render();
+  });
+}
+
+/* ══════════ Cierre ══════════ */
+function closingHTML(){
+  return `
+  <section class="closing">
+    <div class="backrow"><button class="btn ghost sm" data-tabjump="index">← Índice</button></div>
+    <p class="eyebrow">Cierre</p>
+    <h2 class="h1">Las 50 lecciones en cinco líneas</h2>
+    <ol>
+      <li>Antes de invertir: colchón hecho y deudas caras pagadas.</li>
+      <li>Invierte solo dinero que no vas a necesitar en varios años, y solo dinero que ya es tuyo.</li>
+      <li>Un fondo indexado global de acumulación, con comisiones bajas, en una entidad que hayas comprobado en el registro oficial.</li>
+      <li>La misma cantidad cada mes, automática, sin mirar el precio.</li>
+      <li>Y después, paciencia: es aburrido, y su ventaja viene precisamente de serlo.</li>
+    </ol>
+    <p class="lead" style="font-size:17px">No es un método para hacerse rico rápido. No existe uno de esos que sea fiable, y quien te diga lo contrario quiere venderte algo.</p>
+
+    <div class="card">
+      <h3>Lo que este curso evita a propósito</h3>
+      <ul class="avoid" style="margin:10px 0 0;padding-left:20px">
+        <li><strong>Rentabilidades prometidas o garantizadas.</strong> No existen. Los porcentajes son supuestos para ilustrar mecanismos.</li>
+        <li><strong>Apalancamiento, CFDs, opciones, futuros y forex.</strong> Productos donde la pérdida es rapidísima y a veces superior a lo aportado.</li>
+        <li><strong>Plataformas presentadas como «la mejor».</strong> Se nombran ejemplos verificables, con la instrucción de comprobarlos en el registro que les corresponde.</li>
+        <li><strong>Cifras que caducan.</strong> Tipos, mínimos y comisiones concretas, sustituidos por punteros a la fuente oficial.</li>
+        <li><strong>Timing del mercado.</strong> Ni «compra cuando nadie quiere» ni «sal antes de la caída».</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Dónde se comprueban las cosas en España</h3>
+      <div class="links" style="margin:10px 0 0">
+        <a href="https://www.ine.es" target="_blank" rel="noopener noreferrer">↗ <span>INE — inflación (IPC)</span></a>
+        <a href="https://www.tesoro.es" target="_blank" rel="noopener noreferrer">↗ <span>Tesoro Público — Letras y subastas</span></a>
+        <a href="https://www.cnmv.es/portal/inversor/entidades-autorizadas" target="_blank" rel="noopener noreferrer">↗ <span>CNMV — sociedades y agencias de valores</span></a>
+        <a href="https://www.bde.es" target="_blank" rel="noopener noreferrer">↗ <span>Banco de España — registro de entidades</span></a>
+        <a href="https://sede.agenciatributaria.gob.es" target="_blank" rel="noopener noreferrer">↗ <span>Agencia Tributaria — impuestos</span></a>
+      </div>
+    </div>
+
+    <div class="donebar">
+      <button class="btn" data-goto="50">← Volver a la lección 50</button>
+      <span class="spacer"></span>
+      <span class="navstate">${doneCount()}/50 completadas</span>
+    </div>
+    <div class="disclaimer" style="margin-top:26px">
+      <strong>Material educativo, agosto de 2026.</strong> No constituye asesoramiento financiero ni recomendación de inversión. Los datos fiscales, tipos de interés y condiciones de las entidades cambian: verifícalos en las fuentes oficiales antes de tomar decisiones.
+    </div>
+  </section>`;
+}
+function wireClosing(){}
+
+/* ══════════ Arranque ══════════ */
+load();
+applyTheme();
+if(S.last) openBlocks.add(byN(S.last).b);
+render();
+
+$("tabs").addEventListener("click", e => {
+  const b = e.target.closest("[data-tab]");
+  if(b) go(b.dataset.tab);
+});
+
+document.addEventListener("click", e => {
+  const g = e.target.closest("[data-goto]");
+  if(g){ go("lesson", Number(g.dataset.goto)); return; }
+  const t = e.target.closest("[data-tabjump]");
+  if(t){ go(t.dataset.tabjump); return; }
+  const c = e.target.closest("[data-goclosing]");
+  if(c) go("closing");
+});
+
+document.addEventListener("keydown", e => {
+  if(e.target.tagName === "INPUT" || view.name !== "lesson") return;
+  if(e.key === "ArrowRight" && view.n < 50) go("lesson", view.n + 1);
+  if(e.key === "ArrowLeft"  && view.n > 1)  go("lesson", view.n - 1);
+});
+</script>
+
 </body>
 </html>
